@@ -1,9 +1,8 @@
-<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MB BOATS Kunde · 2026-11-30 · v66 · BESKEDIKON</title>
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MB BOATS Kunde · 2026-12-09 · v66.1 · WEB</title>
 <meta name="theme-color" content="#08284a">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="kunde-icon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="kunde-icon-512.png">
-<link rel="apple-touch-icon" href="kunde-icon-192.png">
+<link rel="icon" type="image/svg+xml" href="kunde-icon.svg">
+<link rel="apple-touch-icon" href="kunde-icon.svg">
 <meta name="application-name" content="MB Boats Kunde">
 <meta name="apple-mobile-web-app-title" content="MB Boats Kunde">
 <style>
@@ -214,7 +213,7 @@ button:disabled{opacity:.65;cursor:wait}
 <div class="login-visual" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" src="https://www.mbboats.dk/shop/wp-content/uploads/2025/10/99a82400-5f31-42c7-bf88-68eaca905491.mp4"></video><div class="login-shade"></div><div class="login-brand"><span class="login-mark">MB</span><div><strong>BOATS</strong><small>Salg · Service · Reparation</small></div></div><div class="login-copy"><span>Velkommen til</span><strong>Min side</strong><small>Din båd, service og værksted samlet ét sted</small></div></div>
 <div id="loginCard" class="card"><div id="loginPanel"><h2>Log ind</h2><label>E-mail</label><input id="email" type="email" autocomplete="email"><label>Adgangskode</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password"><button type="button" id="togglePassword" class="eye-btn" aria-label="Vis adgangskode">👁</button></div><div class="login-actions"><button id="login">Log ind</button><button id="showSignup" class="secondary" type="button">Ny kunde / bruger</button></div><div style="margin-top:8px"><button id="forgotPassword" class="secondary" type="button">Glemt adgangskode?</button></div><div id="loginMsg"></div></div>
 <div id="recoveryPanel" class="hidden" role="region" aria-label="Vælg ny adgangskode"><h2>Vælg ny adgangskode</h2><p class="recovery-help">Du har åbnet linket til nulstilling. Skriv en ny adgangskode på mindst 12 tegn. Brug ikke din gamle kode.</p><label for="recoveryNewPassword">Ny adgangskode</label><input id="recoveryNewPassword" type="password" autocomplete="new-password" minlength="12"><label for="recoveryConfirmPassword">Gentag ny adgangskode</label><input id="recoveryConfirmPassword" type="password" autocomplete="new-password" minlength="12"><button id="recoverySave" type="button">Gem ny adgangskode</button><div id="recoveryMsg" role="status" aria-live="polite"></div></div>
-<div id="signupPanel" class="hidden"><h2 class="signup-title">Opret ny kunde</h2><div class="signup-grid"><div class="wide"><label>Navn</label><input id="suName" autocomplete="name"></div><div class="wide"><label>Adresse</label><input id="suAddress" autocomplete="street-address"></div><div><label>Postnr.</label><input id="suPostal" inputmode="numeric" autocomplete="postal-code"></div><div><label>By</label><input id="suCity" autocomplete="address-level2"></div><div><label>Telefon nr.</label><input id="suPhone" type="tel" autocomplete="tel"></div><div><label>Mail</label><input id="suEmail" type="email" autocomplete="email"></div><div class="wide"><label>Adgangskode (mindst 12 tegn)</label><input id="suPassword" type="password" autocomplete="new-password"></div><div class="wide"><h3>Fartøj og første motor</h3></div><div><label>Type</label><select id="suVesselType"><option value="boat">Båd</option><option value="jetski">Vandscooter</option><option value="other">Andet fartøj</option></select></div><div><label>Fartøjets navn</label><input id="suBoatName" placeholder="Fx Vivi"></div><div><label>Mærke</label><input id="suManufacturer" placeholder="Fx Yamarin / Yamaha"></div><div><label>Model</label><input id="suModel" placeholder="Fx 63 BR / FX HO"></div><div><label>Årgang</label><input id="suYear" inputmode="numeric" placeholder="2020"></div><div class="wide"><label>Skrog-/WIN/HIN nr. (valgfrit)</label><input id="suHull" placeholder="Fartøjets identifikationsnummer"></div><div><label>Motormærke</label><input id="suEngineBrand" placeholder="Fx Yamaha"></div><div><label>Motormodel</label><input id="suEngineModel" placeholder="Fx F150"></div><div><label>HK</label><input id="suEnginePower" type="number" inputmode="decimal" step="0.1" min="0" placeholder="Fx 9,9"></div><div><label>Motor serienr.</label><input id="suEngineSerial"></div><div><label>Motortimer</label><input id="suEngineHours" type="number" inputmode="decimal"></div></div><label class="privacy wide"><input id="suConsent" type="checkbox"> Jeg har læst privatlivspolitikken og er informeret om, hvordan mine oplysninger bruges.</label><button id="showPrivacySignup" class="privacy-linkbtn" type="button">Læs privatlivspolitikken før du opretter bruger</button><div class="login-actions"><button id="signup" type="button">Opret bruger</button><button id="cancelSignup" class="secondary" type="button">Tilbage</button></div><div id="signupMsg"></div></div><div class="version-stamp">MB BOATS Kunde · 2026-11-12 · v64 · BESKEDIKON</div></div></div>
+<div id="signupPanel" class="hidden"><h2 class="signup-title">Opret ny kunde</h2><div class="signup-grid"><div class="wide"><label>Navn</label><input id="suName" autocomplete="name"></div><div class="wide"><label>Adresse</label><input id="suAddress" autocomplete="street-address"></div><div><label>Postnr.</label><input id="suPostal" inputmode="numeric" autocomplete="postal-code"></div><div><label>By</label><input id="suCity" autocomplete="address-level2"></div><div><label>Telefon nr.</label><input id="suPhone" type="tel" autocomplete="tel"></div><div><label>Mail</label><input id="suEmail" type="email" autocomplete="email"></div><div class="wide"><label>Adgangskode (mindst 12 tegn)</label><input id="suPassword" type="password" autocomplete="new-password"></div><div class="wide"><h3>Fartøj og første motor</h3></div><div><label>Type</label><select id="suVesselType"><option value="boat">Båd</option><option value="jetski">Vandscooter</option><option value="other">Andet fartøj</option></select></div><div><label>Fartøjets navn</label><input id="suBoatName" placeholder="Fx Vivi"></div><div><label>Mærke</label><input id="suManufacturer" placeholder="Fx Yamarin / Yamaha"></div><div><label>Model</label><input id="suModel" placeholder="Fx 63 BR / FX HO"></div><div><label>Årgang</label><input id="suYear" inputmode="numeric" placeholder="2020"></div><div class="wide"><label>Skrog-/WIN/HIN nr. (valgfrit)</label><input id="suHull" placeholder="Fartøjets identifikationsnummer"></div><div><label>Motormærke</label><input id="suEngineBrand" placeholder="Fx Yamaha"></div><div><label>Motormodel</label><input id="suEngineModel" placeholder="Fx F150"></div><div><label>HK</label><input id="suEnginePower" type="number" inputmode="decimal" step="0.1" min="0" placeholder="Fx 9,9"></div><div><label>Motor serienr.</label><input id="suEngineSerial"></div><div><label>Motortimer</label><input id="suEngineHours" type="number" inputmode="decimal"></div></div><label class="privacy wide"><input id="suConsent" type="checkbox"> Jeg har læst privatlivspolitikken og er informeret om, hvordan mine oplysninger bruges.</label><button id="showPrivacySignup" class="privacy-linkbtn" type="button">Læs privatlivspolitikken før du opretter bruger</button><div class="login-actions"><button id="signup" type="button">Opret bruger</button><button id="cancelSignup" class="secondary" type="button">Tilbage</button></div><div id="signupMsg"></div></div><div class="version-stamp">MB BOATS Kunde · 2026-12-09 · v66.1 · WEB</div></div></div>
 <div id="app" style="display:none">
 <div class="card">
 <div class="section-title"><div><div class="muted">Velkommen</div><b id="who"></b></div><button id="refresh" class="smallbtn">↻ Opdater</button></div>
@@ -347,12 +346,12 @@ button:disabled{opacity:.65;cursor:wait}
 </div>
 <div class="card"><h3>Forløb</h3><div id="caseDates" class="info-grid"></div><div id="diagnosisBox"></div><div id="statusText" class="muted"></div><div id="statusLine" class="statusline"></div><div class="actionbar"><button id="approveEstimate" class="alt" style="display:none">✓ Godkend prisoverslag</button><a class="quick call" style="color:#fff" href="tel:+4574571486"><span>☎</span> Ring om sagen</a></div><div id="approveMsg"></div></div><div class="card"><h3>Udført arbejde og varer</h3><div id="work"></div></div>
 <div id="invoiceCard" class="card invoice-card"><div class="invoice-brand">
-  <img src="./kunde-icon-192.png" alt="MB BOATS logo">
+  <img src="./kunde-icon.svg" alt="MB BOATS logo">
   <div><strong>MB BOATS</strong><span>M.B. BOATS &amp; SAT-COM ApS<br>CVR 14839291 · Tlf. (+45) 74 57 14 86<br>Hejsagervej 34 · 6100 Haderslev</span></div>
 </div><div class="invoice-head"><div><h3 id="invoiceTitle">🧾 Faktura</h3><div id="invoiceSubtitle" class="muted">Detaljer for servicesagen</div></div><div id="invoiceNo" class="invoice-no"></div></div><div id="invoiceMeta" class="invoice-meta"></div><div id="invoiceLines" class="invoice-lines"></div><div id="invoiceSummary" class="invoice-summary"></div><div id="invoicePayment"></div><div class="invoice-actions"><button id="printInvoice" class="alt" type="button">🖨️ Print / gem som PDF</button><button id="invoiceBack" class="secondary" type="button">↑ Til toppen af sagen</button></div><div class="invoice-note">Oplysningerne kommer fra serviceordren. Endelig fakturering og bogføring håndteres særskilt af MB BOATS.</div></div>
 <div class="card"><h3>Fotos på sagen</h3><div id="casePhotos" class="case-photos"></div><div id="casePhotosMsg" class="photo-loading"></div></div><div class="card"><h3>Chat med værkstedet</h3><div id="chat" class="chat"></div><textarea id="message" placeholder="Skriv til MB BOATS..."></textarea><button id="sendMsg" class="alt">Send besked</button><div id="chatMsg"></div></div>
 </div>
-<div class="version-stamp">MB BOATS Kunde · 2026-11-12 · v64 · BESKEDIKON</div></div></main>
+<div class="version-stamp">MB BOATS Kunde · 2026-12-09 · v66.1 · WEB</div></div></main>
 <div id="privacyModal" class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
   <div class="privacy-dialog">
     <div class="privacy-top">
@@ -440,7 +439,7 @@ async function refreshSessionIfNeeded(force=false){
  if(!session?.refresh_token)return;
  const exp=Number(session?.expires_at||0);
  if(!force && (!exp || exp*1000>Date.now()+60000))return;
- const r=await fetch(URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});
+ const r=await mbFetch(URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});
  const t=await r.text();let b={};try{b=t?JSON.parse(t):{}}catch{}
  if(!r.ok||!b.access_token)throw new Error(b.message||b.msg||'Din login-session er udløbet. Log ind igen.');
  session=b;user=b.user||user;localStorage.setItem(SK,JSON.stringify(session));
@@ -536,10 +535,18 @@ async function downloadMyData(){
 }
 
 const RECOVERY_REDIRECT='https://kunde.prøvesiden.dk/';
-async function auth(path,opt={}){const h={apikey:KEY,'Content-Type':'application/json',...(opt.headers||{})};if(session?.access_token)h.Authorization='Bearer '+session.access_token;const r=await fetch(URL+'/auth/v1'+path,{...opt,headers:h});const t=await r.text();let b={};try{b=t?JSON.parse(t):{}}catch{}if(!r.ok)throw new Error(b.message||b.msg||('HTTP '+r.status));return b}
+async function mbFetch(url,options={}){
+  try{return await fetch(url,options)}
+  catch(e){
+    if(e?.name==='AbortError')throw e;
+    if(location.protocol!=='https:')throw new Error('Åbn appens HTTPS-link i Chrome i stedet for den hentede HTML-fil.');
+    throw new Error('Ingen forbindelse til MB BOATS-serveren. Kontrollér internetforbindelsen og åbn appen direkte i Chrome. Prøv igen.');
+  }
+}
+async function auth(path,opt={}){const h={apikey:KEY,'Content-Type':'application/json',...(opt.headers||{})};if(session?.access_token&&path==='/user')h.Authorization='Bearer '+session.access_token;const r=await mbFetch(URL+'/auth/v1'+path,{...opt,headers:h});const t=await r.text();let b={};try{b=t?JSON.parse(t):{}}catch{}if(!r.ok)throw new Error(b.message||b.msg||b.error_description||b.error||('HTTP '+r.status));return b}
 async function rest(path,opt={}){
  await refreshSessionIfNeeded(false);
- const run=async()=>{const h={apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',...(opt.headers||{})};return fetch(URL+'/rest/v1/'+path,{cache:'no-store',...opt,headers:h})};
+ const run=async()=>{const h={apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',...(opt.headers||{})};return mbFetch(URL+'/rest/v1/'+path,{cache:'no-store',...opt,headers:h})};
  let r=await run();
  if(r.status===401&&session?.refresh_token){await refreshSessionIfNeeded(true);r=await run()}
  const t=await r.text();let b=null;try{b=t?JSON.parse(t):null}catch{b=t}
@@ -697,7 +704,7 @@ function invoiceHtml(o,b,printMode=false){
      : '<div class="invoice-note" style="margin-top:14px">Bankoplysninger fremgår først, når MB BOATS har godkendt dem. Kontakt MB BOATS vedrørende betaling.</div>';
 
  if(printMode){
-   const logoUrl=new URL('./kunde-icon-192.png',location.href).href;
+   const logoUrl=new globalThis.URL('./kunde-icon.svg',location.href).href;
    return `<section><div style="display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:2px solid #08284a"><img src="${esc(logoUrl)}" alt="MB BOATS logo" style="width:92px;height:92px;object-fit:contain"><div><h1 style="margin:0;color:#08284a">MB BOATS</h1><div style="font-size:13px;color:#42566d;line-height:1.55"><b>M.B. BOATS &amp; SAT-COM ApS</b><br>CVR 14839291<br>Tlf. (+45) 74 57 14 86<br>Hejsagervej 34 · 6100 Haderslev</div></div></div><h2 style="margin-top:20px">Faktura</h2><div><b>${esc(invoiceRef(o))}</b> · ${esc(invoiceDate(o))}</div><div class="invoice-meta">${meta}</div>${workHtml}${materialHtml}<div class="invoice-summary">${summary}</div>${bank}<p style="color:#68768a;font-size:12px">Endelig fakturering og bogføring håndteres særskilt af MB BOATS.</p></section>`;
  }
  return {meta,lines:workHtml+materialHtml,summary,bank};
@@ -858,7 +865,7 @@ function mbPushSetUI(state,detail=''){
   if(state==='blocked'){
     btn.style.display='inline-block';
     btn.textContent='🔔 Åbn notifikationsindstillinger';
-    status.textContent=detail||'Chrome har blokeret notifikationer for kunde.prøvesiden.dk. Tryk her for vejledning og tillad notifikationer i Chrome.';
+    status.textContent=detail||'Chrome har blokeret notifikationer for denne webadresse. Tryk her for vejledning og tillad notifikationer i Chrome.';
     return;
   }
   if(state==='error'){
@@ -904,11 +911,9 @@ async function mbWaitForActiveWorker(reg,timeoutMs=10000){
 
 async function mbGetPushRegistration(forceUpdate=false){
   if(!mbPushSupported())throw new Error('Push-notifikationer understøttes ikke i denne browser.');
-  if(location.hostname!=='kunde.xn--prvesiden-m8a.dk'){
-    throw new Error('Denne app er åbnet fra den gamle adresse. Åbn kunde.prøvesiden.dk og installer kundeappen derfra.');
-  }
-
-  const expectedScope=location.origin+'/';
+  const github=location.hostname==='mbboats-dk.github.io'&&location.pathname.startsWith('/mbboats-app/');
+  if(!github&&location.hostname!=='kunde.xn--prvesiden-m8a.dk')throw new Error('Åbn MB BOATS kundeapp fra den officielle HTTPS-adresse.');
+  const expectedScope=github?location.origin+'/mbboats-app/':location.origin+'/';
   let reg=null;
 
   try{
@@ -917,7 +922,7 @@ async function mbGetPushRegistration(forceUpdate=false){
   }catch{}
 
   if(!reg){
-    reg=await navigator.serviceWorker.register('/mb-push-sw.js',{scope:'/',updateViaCache:'none'});
+    reg=await navigator.serviceWorker.register(new globalThis.URL('mb-push-sw.js',expectedScope).href,{scope:expectedScope,updateViaCache:'none'});
   }
 
   if(forceUpdate){
@@ -993,7 +998,7 @@ async function mbEnsurePushSubscription(askPermission=false){
 
     if(permission==='denied'){
       mbPushSetUI('blocked',
-        'Notifikationer er blokeret for kunde.prøvesiden.dk i Chrome. Tryk her efter du har ændret tilladelsen til Tillad.');
+        'Notifikationer er blokeret for denne webadresse i Chrome. Tryk her efter du har ændret tilladelsen til Tillad.');
       return false;
     }
 
@@ -1030,7 +1035,7 @@ async function mbEnsurePushSubscription(askPermission=false){
         const name=e?.name||'';
         const msg=e?.message||String(e);
         if(name==='NotAllowedError'){
-          throw new Error('Chrome afviste notifikationstilladelsen. Tillad notifikationer for kunde.prøvesiden.dk og prøv igen.');
+          throw new Error('Chrome afviste notifikationstilladelsen. Tillad notifikationer for denne webadresse og prøv igen.');
         }
         if(name==='AbortError'){
           throw new Error('Chrome kunne ikke oprette push-abonnementet. Luk Chrome helt, åbn kundeappen igen og tryk Prøv igen.');
@@ -1117,11 +1122,11 @@ let mbNotificationStatusKnown=false;
 async function mbClearDeliveredReadPushNotifications(){
  if(!user || !mbNotificationStatusKnown || !('serviceWorker' in navigator))return;
  try{
-   const reg=await navigator.serviceWorker.getRegistration('/');
+   const reg=await navigator.serviceWorker.getRegistration(location.href);
    if(!reg || typeof reg.getNotifications!=='function')return;
    // Ryd kun MB BOATS' egen push-serviceworker, ikke andre notifikationer.
    const script=reg.active?.scriptURL || reg.waiting?.scriptURL || '';
-   if(!script || new URL(script,location.href).pathname!=='/mb-push-sw.js')return;
+   if(!script || !new globalThis.URL(script,location.href).pathname.endsWith('/mb-push-sw.js'))return;
    const displayed=await reg.getNotifications();
    for(const note of displayed){try{note.close()}catch(e){console.warn('En gammel pushbesked kunne ikke lukkes',e)}}
  }catch(e){console.warn('Gamle pushbeskeder kunne ikke ryddes',e)}
@@ -1376,7 +1381,7 @@ async function bootstrapRegistration(){
 }
 $('showSignup').onclick=()=>{$('loginPanel').classList.add('hidden');$('signupPanel').classList.remove('hidden');$('suEmail').value=$('email').value.trim()};$('cancelSignup').onclick=()=>{$('signupPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden')};
 $('signup').onclick=async()=>{const email=$('suEmail').value.trim(),password=$('suPassword').value,d=signupData();$('signupMsg').className='';$('signupMsg').textContent='';if(!$('suConsent').checked){$('signupMsg').className='err';$('signupMsg').textContent='Læs privatlivspolitikken og markér feltet, før du opretter bruger.';return}if(!d.full_name||!d.address||!d.postal_code||!d.city||!d.phone||!email){$('signupMsg').className='err';$('signupMsg').textContent='Udfyld navn, adresse, postnr., by, telefon og mail.';return}if(password.length<12){$('signupMsg').className='err';$('signupMsg').textContent='Adgangskoden skal være mindst 12 tegn.';return}try{const r=await auth('/signup',{method:'POST',body:JSON.stringify({email,password,data:{full_name:d.full_name,mb_registration:d}})});if(r.access_token&&r.user){session=r;user=r.user;localStorage.setItem(SK,JSON.stringify(session));$('loginArea').style.display='none';$('app').style.display='block';await bootstrapRegistration();await load()}else{$('signupMsg').className='ok';$('signupMsg').textContent='✓ Brugeren er oprettet. Tjek din mail og bekræft adressen. Derefter kan du logge ind.';$('email').value=email}}catch(e){$('signupMsg').className='err';$('signupMsg').textContent=e.message||'Brugeren kunne ikke oprettes.'}};
-$('login').onclick=async()=>{try{session=await auth('/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});localStorage.setItem(SK,JSON.stringify(session));user=session.user;$('loginArea').style.display='none';$('app').style.display='block';await bootstrapRegistration();await load()}catch(e){$('loginMsg').className='err';$('loginMsg').textContent=/email.not.confirmed/i.test(e.message)?'E-mailadressen er endnu ikke bekræftet. Kontakt MB BOATS for at få bekræftelsesmailen til at virke. Opret ikke en ny konto.':/invalid.login.credentials/i.test(e.message)?'E-mail eller adgangskode blev ikke godkendt. Kontakt MB BOATS, hvis nulstillingsmailen heller ikke virker.':e.message}};
+$('login').onclick=async()=>{const btn=$('login');if(btn.disabled)return;btn.disabled=true;$('loginMsg').className='muted';$('loginMsg').textContent='Logger ind…';try{if(!$('email').value.trim()||!$('password').value)throw new Error('Udfyld e-mail og adgangskode.');session=await auth('/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});localStorage.setItem(SK,JSON.stringify(session));user=session.user;$('loginArea').style.display='none';$('app').style.display='block';await bootstrapRegistration();await load();$('password').value=''}catch(e){$('loginArea').style.display='block';$('app').style.display='none';session=null;user=null;localStorage.removeItem(SK);$('loginMsg').className='err';$('loginMsg').textContent=/email.not.confirmed/i.test(e.message)?'E-mailadressen er endnu ikke bekræftet. Kontakt MB BOATS for at få bekræftelsesmailen til at virke. Opret ikke en ny konto.':/invalid.login.credentials/i.test(e.message)?'E-mail eller adgangskode blev ikke godkendt. Kontakt MB BOATS, hvis nulstillingsmailen heller ikke virker.':e.message}finally{btn.disabled=false}};
 
 
 $('refreshCases').onclick=async()=>{
@@ -1426,7 +1431,7 @@ $('installApp').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt(
 $('pushToggle').onclick=async()=>{
  const permission=await mbNotificationPermission().catch(()=>Notification.permission||'default');
  if(permission==='denied'){
-   mbPushSetUI('blocked','Notifikationer er blokeret for kunde.prøvesiden.dk. Åbn Chrome → Webstedsindstillinger → Tilladelser → Notifikationer og vælg Tillad. Gå derefter tilbage og tryk her igen.');
+   mbPushSetUI('blocked','Notifikationer er blokeret for denne webadresse. Åbn Chrome → Webstedsindstillinger → Tilladelser → Notifikationer og vælg Tillad. Gå derefter tilbage og tryk her igen.');
    return;
  }
  await mbEnsurePushSubscription(true);
@@ -1900,7 +1905,8 @@ function shopOrderStatusLabel(s){
   return {requested:'Modtaget',confirmed:'Bekræftet',paid:'Betalt',ready_for_pickup:'Klar til afhentning',picked_up:'Afhentet',cancelled:'Annulleret'}[s]||s;
 }
 async function loadShopProducts(){
-  shopProducts=await rest('products?is_active=eq.true&select=*&order=category,name');
+  shopProducts=await rest('products?is_active=eq.true&select=id,name,category,description,price_ex_vat,price_incl_vat,stock_quantity,image_url&order=category,name');
+  if(shopCategory!=='alle'&&!shopProducts.some(p=>p.category===shopCategory))shopCategory='alle';
   renderShopCatTabs();
   renderShopProducts();
 }
@@ -1908,7 +1914,7 @@ async function loadMyShopOrders(){
   const box=document.getElementById('shopMyOrders');
   box.innerHTML='Henter...';
   try{
-    const rows=await rest('product_orders?customer_id=eq.'+encodeURIComponent(user.id)+'&select=*,product_order_items(*)&order=created_at.desc');
+    const rows=await rest('product_orders?customer_id=eq.'+encodeURIComponent(user.id)+'&select=id,status,total_incl_vat,created_at,product_order_items(product_name,quantity)&order=created_at.desc');
     if(!rows.length){box.innerHTML='<div class="empty">Ingen butiksordrer endnu.</div>';return}
     box.innerHTML=rows.map(o=>`<div class="shop-order-row">
       <div class="section-title"><b>${shopOrderStatusLabel(o.status)}</b><b>${money(o.total_incl_vat)}</b></div>
@@ -1927,7 +1933,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     card.style.display='block';
     card.scrollIntoView({behavior:'smooth',block:'start'});
     document.getElementById('shopOrderMsg').textContent='';
-    try{await loadShopProducts()}catch(e){document.getElementById('shopProductList').innerHTML='<div class="err">Kunne ikke hente produkter lige nu.</div>'}
+    try{await loadShopProducts()}catch(e){const el=document.getElementById('shopProductList');el.textContent='Kunne ikke hente produkter: '+e.message;el.className='err'}
     loadMyShopOrders();
   });
   close.addEventListener('click',()=>{card.style.display='none'});
@@ -2131,7 +2137,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     } finally { requestBusy = false; buttons.forEach(b => b.disabled = false); }
   });
   document.querySelectorAll('.version-stamp').forEach(stamp => {
-    stamp.textContent = 'MB BOATS Kunde · 2026-11-12 · v64 · BESKEDIKON';
+    stamp.textContent = 'MB BOATS Kunde · 2026-12-09 · v66.1 · WEB';
   });
 })();
 </script>
