@@ -137,12 +137,20 @@ const money=v=>new Intl.NumberFormat('da-DK',{style:'currency',currency:'DKK'}).
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let session=null,user=null,products=[],editingId=null;
 
+async function mbFetch(url,options={}){
+  try{return await fetch(url,options)}
+  catch(e){
+    if(e?.name==='AbortError')throw e;
+    if(location.protocol!=='https:')throw new Error('Åbn appens HTTPS-link i Chrome i stedet for den hentede HTML-fil.');
+    throw new Error('Ingen forbindelse til MB BOATS-serveren. Kontrollér internetforbindelsen og åbn appen direkte i Chrome. Prøv igen.');
+  }
+}
 async function authCall(path,opt={}){
   const h={apikey:KEY,'Content-Type':'application/json',...(opt.headers||{})};
-  if(session?.access_token)h.Authorization='Bearer '+session.access_token;
-  const r=await fetch(URL+'/auth/v1'+path,{...opt,headers:h});
+  if(session?.access_token&&path==='/user')h.Authorization='Bearer '+session.access_token;
+  const r=await mbFetch(URL+'/auth/v1'+path,{...opt,headers:h});
   const t=await r.text();let b={};try{b=t?JSON.parse(t):{}}catch{}
-  if(!r.ok)throw new Error(b.message||b.msg||('HTTP '+r.status));
+  if(!r.ok)throw new Error(b.message||b.msg||b.error_description||b.error||('HTTP '+r.status));
   return b;
 }
 async function refreshIfNeeded(force){
@@ -155,7 +163,7 @@ async function refreshIfNeeded(force){
 }
 async function rest(path,opt={}){
   await refreshIfNeeded(false);
-  const run=async()=>{const h={apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',...(opt.headers||{})};return fetch(URL+'/rest/v1/'+path,{cache:'no-store',...opt,headers:h})};
+  const run=async()=>{const h={apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',...(opt.headers||{})};return mbFetch(URL+'/rest/v1/'+path,{cache:'no-store',...opt,headers:h})};
   let r=await run();
   if(r.status===401&&session?.refresh_token){await refreshIfNeeded(true);r=await run()}
   const t=await r.text();let b=null;try{b=t?JSON.parse(t):t}catch{b=t}
@@ -166,7 +174,7 @@ async function uploadPhoto(file){
   const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
   const path=`products/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
   await refreshIfNeeded(false);
-  const r=await fetch(`${URL}/storage/v1/object/product-photos/${path}`,{
+  const r=await mbFetch(`${URL}/storage/v1/object/product-photos/${path}`,{
     method:'POST',
     headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type||'image/jpeg'},
     body:file
@@ -213,10 +221,11 @@ function openEdit(id){
 }
 
 $('loginBtn').onclick=async()=>{
-  const msg=$('loginMsg');msg.className='';msg.textContent='Logger ind...';
+  const msg=$('loginMsg');const btn=$('loginBtn');if(btn.disabled)return;btn.disabled=true;msg.className='';msg.textContent='Logger ind...';
   try{
     const email=$('loginEmail').value.trim();
     const password=$('loginPassword').value;
+    if(!email||!password)throw new Error('Udfyld e-mail og adgangskode.');
     const b=await authCall('/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});
     session=b;localStorage.setItem(SK,JSON.stringify(session));
     user=await authCall('/user');
@@ -227,10 +236,11 @@ $('loginBtn').onclick=async()=>{
       return;
     }
     $('who').textContent=user.email;
+    await loadProducts();
     $('loginCard').classList.add('hidden');
     $('app').classList.remove('hidden');
-    await loadProducts();
-  }catch(e){msg.className='err';msg.textContent=e.message||'Login fejlede.'}
+    $('loginPassword').value='';
+  }catch(e){session=null;user=null;localStorage.removeItem(SK);msg.className='err';msg.textContent=e.message||'Login fejlede.'}finally{btn.disabled=false}
 };
 
 $('logoutBtn').onclick=()=>{
@@ -276,7 +286,7 @@ $('saveProductBtn').onclick=async()=>{
   finally{btn.disabled=false}
 };
 
-$('refreshBtn').onclick=loadProducts;
+$('refreshBtn').onclick=async()=>{try{await loadProducts()}catch(e){const box=$('productList');box.textContent='Kunne ikke hente produkter: '+e.message;box.className='err'}};
 $('editClose').onclick=()=>$('editOverlay').classList.add('hidden');
 
 $('eSaveBtn').onclick=async()=>{
@@ -324,7 +334,7 @@ $('eDeleteBtn').onclick=async()=>{
         session=null;localStorage.removeItem(SK);
       }
     }
-  }catch(e){session=null;localStorage.removeItem(SK)}
+  }catch(e){session=null;user=null;localStorage.removeItem(SK);$('app').classList.add('hidden');$('loginCard').classList.remove('hidden');$('loginMsg').className='err';$('loginMsg').textContent=e.message||'Log ind igen.'}
 })();
 </script>
 </body></html>
