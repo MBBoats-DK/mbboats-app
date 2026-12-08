@@ -1,0 +1,2138 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MB BOATS Kunde · 2026-11-30 · v66 · BESKEDIKON</title>
+<meta name="theme-color" content="#08284a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="kunde-icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="kunde-icon-512.png">
+<link rel="apple-touch-icon" href="kunde-icon-192.png">
+<meta name="application-name" content="MB Boats Kunde">
+<meta name="apple-mobile-web-app-title" content="MB Boats Kunde">
+<style>
+:root{--navy:#08284a;--blue:#1477d4;--green:#16803c;--bg:#f3f6f9;--line:#d9e2ea;--muted:#68768a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:#14212b}header{position:sticky;top:0;background:var(--navy);color:#fff;padding:14px 16px;z-index:5}header b{font-size:21px}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;margin:11px 0}h2,h3{color:var(--navy)}label{font-size:12px;font-weight:800;color:#40516a}input,select,textarea{width:100%;padding:11px;border:1px solid #becbd8;border-radius:10px;margin:5px 0 10px;background:#fff}
+button{border:0;border-radius:11px;padding:11px 14px;font-weight:800;background:var(--navy);color:#fff;margin:3px}button.alt{background:var(--blue)}button.gray{background:#64748b}
+.case{border-top:1px solid #edf1f5;padding:12px 0;cursor:pointer}.case:first-child{border-top:0}.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#eaf4ff;color:#0b4c7d;font-size:10px;font-weight:800}.muted{color:var(--muted);font-size:12px}.price{font-size:25px;font-weight:900;color:var(--navy)}
+.chat{background:#eef3f7;border-radius:15px;padding:12px;max-height:420px;overflow:auto}.bubble{max-width:82%;padding:10px 12px;border-radius:14px;margin:7px 0;background:#fff;border:1px solid #dce5ed}.bubble.me{margin-left:auto;background:#dceeff;border-color:#b7d7f3}.bubble.staff{background:#e9f8ee;border-color:#c5e8d0}.bubble small{display:block;color:#718096;margin-top:5px;font-size:10px}
+.line{padding:7px 0;border-top:1px solid #edf1f5}.line:first-child{border-top:0}.totalbox{background:#edf6ff;border:1px solid #c8def3;border-radius:13px;padding:12px}
+.ok{background:#e8f7ef;color:#155b2b;padding:9px;border-radius:10px}.err{background:#fdecec;color:#8a1c1c;padding:9px;border-radius:10px}
+
+.login-wrap{max-width:760px;margin:-14px -14px 0}.login-visual{height:40vh;min-height:285px;max-height:420px;position:relative;overflow:hidden;background:linear-gradient(135deg,#08284a,#0d568f)}
+.login-visual video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.login-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,24,44,.22),rgba(5,25,48,.46) 50%,rgba(5,25,48,.88))}
+.login-brand{position:absolute;z-index:2;left:22px;top:24px;display:flex;align-items:center;gap:12px;color:#fff;text-shadow:0 2px 12px #0006}.login-mark{font-weight:950;font-style:italic;font-size:38px;letter-spacing:-3px}.login-brand div{display:flex;flex-direction:column}.login-brand strong{font-size:22px;letter-spacing:1px}.login-brand small{font-size:11px;opacity:.88}
+.login-copy{position:absolute;z-index:2;left:24px;right:24px;bottom:30px;color:#fff;text-shadow:0 2px 15px #0006}.login-copy span,.login-copy strong,.login-copy small{display:block}.login-copy span{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;font-weight:800}.login-copy strong{font-size:36px;line-height:1;margin-top:7px}.login-copy small{font-size:14px;line-height:1.4;margin-top:9px}
+#loginCard{position:relative;z-index:3;margin:-20px 2px 14px;border-radius:25px;padding:22px;box-shadow:0 18px 45px rgba(8,40,74,.15)}.login-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.login-actions button{margin:0}.secondary{background:#fff;color:var(--navy);border:1px solid #b9c8d6}.signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.signup-grid .wide{grid-column:1/-1}.signup-title{margin-top:4px}.version-stamp{text-align:center;color:#7a8795;font-size:10px;margin:12px 0 0}.hidden{display:none!important}
+@media(max-width:520px){.signup-grid{grid-template-columns:1fr}.signup-grid .wide{grid-column:auto}}
+
+.password-wrap{position:relative}.password-wrap input{padding-right:52px}.eye-btn{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:42px!important;padding:8px!important;background:transparent!important;color:#17324d!important;border:0!important;font-size:20px!important}
+.photo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.photo-actions label{display:inline-flex;align-items:center;padding:10px 12px;border-radius:10px;background:#eef5fa;border:1px solid #c8d9e6;font-weight:700;cursor:pointer}.photo-actions input{display:none}
+
+#activeCases{display:grid;gap:10px}
+#activeCases .casebtn{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto!important;
+ gap:5px 12px!important;
+ width:100%!important;
+ margin:0!important;
+ padding:14px 15px!important;
+ text-align:left!important;
+ line-height:1.3!important;
+ background:#eaf4ff!important;
+ color:#123a5e!important;
+ border:2px solid #b8d7ff!important;
+ border-radius:15px!important;
+ box-shadow:0 3px 10px rgba(11,94,215,.08)!important;
+ cursor:pointer!important;
+}
+#activeCases .casebtn:hover,#activeCases .casebtn:focus{border-color:#1477d4!important;outline:none!important}
+#activeCases .casebtn b,#activeCases .casebtn span{display:block!important}
+#activeCases .casebtn .case-main{min-width:0}
+#activeCases .casebtn .case-title{font-size:16px;color:#08284a;margin-bottom:3px}
+#activeCases .casebtn .case-status{font-weight:800;color:#0b5ed7;margin-top:4px}
+#activeCases .casebtn .case-open{
+ grid-column:2;
+ grid-row:1 / span 3;
+ align-self:center;
+ display:flex!important;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ min-width:62px;
+ color:#0b5ed7;
+ font-weight:900;
+ font-size:12px;
+}
+#activeCases .casebtn .case-open .arrow{font-size:24px;line-height:1}
+#activeCases .casebtn .case-hint{font-size:11px;color:#526d87;margin-top:4px}
+@media(max-width:520px){#activeCases .casebtn{padding:13px!important}.case-open-label{display:none!important}#activeCases .casebtn .case-open{min-width:34px}}
+button:disabled{opacity:.65;cursor:wait}
+
+/* V60: sikker gendannelse af kundeadgangskode */
+#recoveryPanel{border:1px solid #d3e0eb;border-radius:15px;padding:15px;background:#f7fbff;margin-top:12px}
+#recoveryPanel label{display:block;margin-top:10px}
+#recoveryPanel input{width:100%;box-sizing:border-box}
+#recoveryPanel .recovery-help{font-size:13px;color:#4a6278;line-height:1.5}
+#recoveryPanel button{margin-top:10px}
+</style>
+<style>
+.quickgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:10px}
+.quick{display:flex;align-items:center;gap:9px;text-decoration:none;border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff;color:var(--navy);font-weight:850}
+.quick span{font-size:21px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.info{background:#f7f9fb;border-radius:11px;padding:10px}.info small{display:block;color:var(--muted)}.info b{display:block;margin-top:3px}
+.statusline{display:flex;gap:5px;align-items:center;margin:10px 0}.statusdot{height:6px;flex:1;border-radius:9px;background:#dbe3ea}.statusdot.on{background:#16803c}
+.notice{border-left:4px solid var(--blue);padding:10px 12px;background:#f0f7ff;border-radius:9px;margin:8px 0}.call{background:#16803c!important}
+#profileCard,#boatCard,#notificationsCard{display:none}.smallbtn{padding:7px 9px;font-size:11px}
+#showNotifications{position:relative}
+.msg-badge{display:none;position:absolute;right:-7px;top:-9px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#c62828;color:#fff;border:2px solid #fff;font-size:12px;font-weight:900;line-height:20px;text-align:center;box-shadow:0 2px 7px rgba(0,0,0,.18)}
+.new-message-banner{display:none;border:2px solid #8fc7ff;background:#eef7ff}
+.new-message-banner .new-label{display:inline-block;background:#c62828;color:#fff;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:900;margin-bottom:7px}
+.new-message-banner h3{margin:0 0 6px;color:#08284a;font-size:21px}
+.new-message-banner .new-body{font-size:17px;line-height:1.4;color:#17212b}
+.new-message-banner .new-time{margin-top:7px;color:#607080;font-size:13px}
+.new-message-banner button{margin-top:12px;width:100%}
+.privacy{font-size:11px;color:var(--muted);line-height:1.45;margin:8px 0}.privacy input{width:auto;margin-right:6px}
+.photo-preview{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.photo-item{position:relative;width:86px}.photo-preview img{width:86px;height:86px;object-fit:cover;border-radius:9px;border:1px solid var(--line);display:block}.photo-remove{position:absolute;right:-6px;top:-7px;width:26px;height:26px;border:0;border-radius:50%;background:#b42318;color:#fff;font-weight:900;padding:0;line-height:26px}.photo-name{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}.photo-count{font-size:13px;font-weight:800;margin-top:8px;color:#0b3559}.case-photos{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.case-photo{width:104px}.case-photo img{width:104px;height:104px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:#eef3f7}.case-photo a{display:block;text-decoration:none}.case-photo small{display:block;margin-top:4px;color:#607080}.photo-loading{font-size:13px;color:#607080}
+@media(max-width:520px){.info-grid{grid-template-columns:1fr}.quickgrid{grid-template-columns:1fr 1fr}}
+</style>
+<style id="mbV65ShopStyle">
+.shop-item{display:grid;grid-template-columns:72px 1fr;gap:12px;border:1px solid var(--line);border-radius:14px;padding:11px;margin:9px 0;background:#fff}
+.shop-item img{width:72px;height:72px;object-fit:cover;border-radius:10px;background:#eef3f7}
+.shop-item .ph{width:72px;height:72px;border-radius:10px;background:#eef3f7;display:flex;align-items:center;justify-content:center;font-size:26px;color:#9fb0c2}
+.shop-item .name{font-weight:900;color:#08284a}
+.shop-item .price{font-size:18px;font-weight:900;color:var(--navy);margin-top:3px}
+.shop-item .stock{font-size:12px;margin-top:2px}
+.shop-item .stock.low{color:#a35a00}
+.shop-item .stock.out{color:#a32121;font-weight:800}
+.shop-item .qtyrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.shop-item .qtyrow button{width:34px;height:34px;padding:0;margin:0;font-size:18px}
+.shop-item .qtyrow input{width:50px;text-align:center;margin:0;padding:6px}
+.shop-cat-btn{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.shop-cat-btn.active{background:var(--navy);color:#fff}
+.shop-cartline{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #edf1f5}
+.shop-cartline:first-child{border-top:0}
+.shop-cartline button{background:transparent!important;color:#a32121!important;border:0!important;box-shadow:none!important;padding:2px 6px!important;font-size:12px}
+.shop-order-row{padding:9px 0;border-top:1px solid var(--line)}.shop-order-row:first-child{border-top:0}
+</style>
+
+<style>
+.actionbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}.empty{padding:14px;background:#f7f9fb;border-radius:12px;color:var(--muted)}
+.installhint{display:none;background:#eef8ff;border:1px solid #b9dcf5;border-radius:12px;padding:11px;margin-top:10px}
+.history-row{padding:10px 0;border-bottom:1px solid var(--line)}.history-row:last-child{border-bottom:0}
+.dangerlink{background:#fff;color:#a32121;border:1px solid #e1b9b9}
+.invoice-cta{display:block;width:100%;margin-top:10px;padding:12px 14px;border:0;border-radius:12px;background:#0b5ed7;color:#fff;font-weight:900;font-size:16px;text-align:center;box-shadow:0 6px 14px rgba(11,94,215,.18)}
+.invoice-help{margin-top:8px;font-size:12px;color:#36506e}.invoice-quick-card{border:2px solid #b8d7ff;background:#f7fbff;border-radius:16px;padding:14px;margin-bottom:12px}.invoice-quick-card .amount{font-size:24px;font-weight:900;color:#0b2d59;margin:8px 0 2px}.invoice-quick-card .meta{color:#57708c;font-size:12px}.invoice-quick-card .invoice-cta{margin-top:12px}.section-note{font-size:12px;color:#5b738e;margin-top:4px}
+@media(max-width:520px){.actionbar{grid-template-columns:1fr}}
+
+.invoice-section-title{font-weight:900;color:#08284a;font-size:16px;margin:18px 0 8px}
+.invoice-work-list{border:1px solid #dce5ed;border-radius:10px;overflow:hidden}
+.invoice-work-row{display:grid;grid-template-columns:minmax(0,1fr) 70px 105px;gap:8px;padding:10px;border-top:1px solid #edf1f5;align-items:center}
+.invoice-work-row:first-child{border-top:0}
+.invoice-work-row small{display:block;color:#68768a;margin-top:2px}
+.invoice-work-row>div:nth-child(2),.invoice-work-row>div:nth-child(3){text-align:right}
+
+.invoice-card{display:none;border:2px solid #c8def3;background:#fbfdff}
+.invoice-brand{display:flex;align-items:center;gap:12px;padding:10px 0 14px;border-bottom:2px solid #08284a;margin-bottom:14px}
+.invoice-brand img{width:72px;height:72px;object-fit:contain;border-radius:12px;background:#fff}
+.invoice-brand strong{display:block;color:#08284a;font-size:20px}
+.invoice-brand span{display:block;color:#5f7084;font-size:12px;line-height:1.45}.invoice-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.invoice-head h3{margin:0}.invoice-no{font-size:11px;color:var(--muted);text-align:right}.invoice-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.invoice-meta>div{background:#f6f9fc;border:1px solid #e2e9f0;border-radius:10px;padding:9px}.invoice-meta small{display:block;color:var(--muted);font-size:10px}.invoice-lines{border:1px solid #dce5ed;border-radius:12px;overflow:hidden}.invoice-line{display:grid;grid-template-columns:minmax(0,1fr) 76px 92px;gap:8px;padding:9px 10px;border-top:1px solid #edf1f5;align-items:start}.invoice-line:first-child{border-top:0}.invoice-line.head{background:#eef5fb;font-size:11px;font-weight:900;color:#40516a}.invoice-line .num{text-align:right;white-space:nowrap}.invoice-summary{margin-top:12px;border-top:2px solid var(--navy);padding-top:8px}.invoice-sumrow{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.invoice-sumrow.total{font-size:20px;font-weight:900;color:var(--navy);padding-top:8px}.invoice-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.invoice-note{margin-top:10px;padding:9px 10px;background:#eef8ff;border-radius:10px;color:#31516e;font-size:11px;line-height:1.4}@media(max-width:520px){.invoice-meta{grid-template-columns:1fr}.invoice-line{grid-template-columns:minmax(0,1fr) 62px 86px;font-size:12px}.invoice-actions{grid-template-columns:1fr}}
+</style>
+<style>.service-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:7px 0 12px}.service-choices label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;font-weight:700}.service-choices input{width:auto;margin:0;transform:scale(1.2)}@media(max-width:520px){.service-choices{grid-template-columns:1fr}}</style>
+<style id="mbV29Vessels">
+.vessel-card{border:1px solid #d9e2ea;border-radius:14px;padding:13px;margin:10px 0;background:#fbfdff}
+.vessel-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.vessel-title{font-size:17px;font-weight:900;color:#08284a}.pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#eaf4ff;color:#0b5ed7;font-size:10px;font-weight:900}
+.engine-list{margin-top:10px;display:grid;gap:7px}.engine-item{border:1px solid #e2e9f0;border-radius:10px;padding:9px;background:#fff}
+.engine-item b{color:#0b3559}.form-box{margin-top:12px;padding:12px;border:2px solid #c8def3;border-radius:14px;background:#f7fbff}
+.form-box h3{margin-top:0}.checkline{display:flex;align-items:center;gap:8px;font-weight:800;margin:6px 0 12px}.checkline input{width:auto;margin:0}
+.vessel-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.vessel-actions button{margin:0}
+</style>
+
+<style id="mbV30Privacy">
+.privacy-modal{display:none;position:fixed;inset:0;background:rgba(8,25,43,.72);z-index:9999;padding:14px;overflow:auto}
+.privacy-dialog{max-width:760px;margin:20px auto;background:#fff;border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.35);overflow:hidden}
+.privacy-top{position:sticky;top:0;z-index:2;background:#0b3559;color:#fff;padding:15px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.privacy-top h2{margin:0;color:#fff;font-size:20px}.privacy-top button{margin:0;background:#fff;color:#0b3559}
+.privacy-body{padding:16px;line-height:1.55}.privacy-body h3{color:#0b3559;margin:18px 0 6px}.privacy-body p,.privacy-body li{font-size:14px}
+.privacy-body ul{padding-left:22px}.privacy-box{background:#f5f9fd;border:1px solid #d7e5f1;border-radius:12px;padding:12px;margin:10px 0}
+.privacy-contact{background:#eef8ff;border-left:4px solid #0b5ed7;border-radius:10px;padding:11px}
+.privacy-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.privacy-actions button{margin:0}.privacy-actions .wide{grid-column:1/-1}
+.privacy-request-list{display:grid;gap:7px;margin-top:9px}.privacy-request{background:#f7f9fb;border:1px solid #e0e7ee;border-radius:10px;padding:9px}
+.privacy-banner{display:none;border:2px solid #b8d7ff;background:#f4f9ff}.privacy-banner strong{color:#0b3559}
+.privacy-linkbtn{display:inline-block;margin-top:8px;background:transparent!important;color:#0b5ed7!important;border:0!important;padding:2px 0!important;text-decoration:underline;box-shadow:none!important}
+.privacy-note{font-size:12px;color:#5b738e;line-height:1.45}
+@media(max-width:520px){.privacy-actions{grid-template-columns:1fr}.privacy-actions .wide{grid-column:auto}.privacy-dialog{margin:0 auto}.privacy-modal{padding:7px}}
+</style>
+
+<style id="mbV36CaseActions">
+#activeCases .active-case-card{
+  border:2px solid #b8d7ff;
+  border-radius:15px;
+  background:#eaf4ff;
+  padding:0;
+  overflow:hidden;
+}
+#activeCases .active-case-main{
+  display:block;
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#123a5e;
+  text-align:left;
+  padding:14px 15px 10px;
+  margin:0;
+  box-shadow:none;
+}
+#activeCases .active-case-main b{display:block;color:#08284a;font-size:16px;margin-bottom:3px}
+#activeCases .active-case-main span{display:block}
+#activeCases .active-case-main .case-status{font-weight:800;color:#0b5ed7;margin-top:4px}
+#activeCases .active-case-main .case-hint{font-size:11px;color:#526d87;margin-top:4px}
+#activeCases .active-case-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:7px;
+  padding:0 10px 10px;
+}
+#activeCases .active-case-actions button{
+  margin:0;
+  padding:9px 7px;
+  font-size:12px;
+}
+#activeCases .remove-order-btn{
+  background:#fff4f4!important;
+  color:#a72626!important;
+  border:1px solid #e7bcbc!important;
+}
+@media(max-width:520px){
+  #activeCases .active-case-actions{grid-template-columns:1fr 1fr 1fr}
+  #activeCases .active-case-actions button{font-size:11px;padding:9px 5px}
+}
+</style>
+</head><body>
+<header><b>MB BOATS</b><div style="font-size:11px;opacity:.8">Min service · koblet direkte til MB BOATS værksted</div></header>
+<main>
+<div id="loginArea" class="login-wrap">
+<div class="login-visual" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" src="https://www.mbboats.dk/shop/wp-content/uploads/2025/10/99a82400-5f31-42c7-bf88-68eaca905491.mp4"></video><div class="login-shade"></div><div class="login-brand"><span class="login-mark">MB</span><div><strong>BOATS</strong><small>Salg · Service · Reparation</small></div></div><div class="login-copy"><span>Velkommen til</span><strong>Min side</strong><small>Din båd, service og værksted samlet ét sted</small></div></div>
+<div id="loginCard" class="card"><div id="loginPanel"><h2>Log ind</h2><label>E-mail</label><input id="email" type="email" autocomplete="email"><label>Adgangskode</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password"><button type="button" id="togglePassword" class="eye-btn" aria-label="Vis adgangskode">👁</button></div><div class="login-actions"><button id="login">Log ind</button><button id="showSignup" class="secondary" type="button">Ny kunde / bruger</button></div><div style="margin-top:8px"><button id="forgotPassword" class="secondary" type="button">Glemt adgangskode?</button></div><div id="loginMsg"></div></div>
+<div id="recoveryPanel" class="hidden" role="region" aria-label="Vælg ny adgangskode"><h2>Vælg ny adgangskode</h2><p class="recovery-help">Du har åbnet linket til nulstilling. Skriv en ny adgangskode på mindst 12 tegn. Brug ikke din gamle kode.</p><label for="recoveryNewPassword">Ny adgangskode</label><input id="recoveryNewPassword" type="password" autocomplete="new-password" minlength="12"><label for="recoveryConfirmPassword">Gentag ny adgangskode</label><input id="recoveryConfirmPassword" type="password" autocomplete="new-password" minlength="12"><button id="recoverySave" type="button">Gem ny adgangskode</button><div id="recoveryMsg" role="status" aria-live="polite"></div></div>
+<div id="signupPanel" class="hidden"><h2 class="signup-title">Opret ny kunde</h2><div class="signup-grid"><div class="wide"><label>Navn</label><input id="suName" autocomplete="name"></div><div class="wide"><label>Adresse</label><input id="suAddress" autocomplete="street-address"></div><div><label>Postnr.</label><input id="suPostal" inputmode="numeric" autocomplete="postal-code"></div><div><label>By</label><input id="suCity" autocomplete="address-level2"></div><div><label>Telefon nr.</label><input id="suPhone" type="tel" autocomplete="tel"></div><div><label>Mail</label><input id="suEmail" type="email" autocomplete="email"></div><div class="wide"><label>Adgangskode (mindst 12 tegn)</label><input id="suPassword" type="password" autocomplete="new-password"></div><div class="wide"><h3>Fartøj og første motor</h3></div><div><label>Type</label><select id="suVesselType"><option value="boat">Båd</option><option value="jetski">Vandscooter</option><option value="other">Andet fartøj</option></select></div><div><label>Fartøjets navn</label><input id="suBoatName" placeholder="Fx Vivi"></div><div><label>Mærke</label><input id="suManufacturer" placeholder="Fx Yamarin / Yamaha"></div><div><label>Model</label><input id="suModel" placeholder="Fx 63 BR / FX HO"></div><div><label>Årgang</label><input id="suYear" inputmode="numeric" placeholder="2020"></div><div class="wide"><label>Skrog-/WIN/HIN nr. (valgfrit)</label><input id="suHull" placeholder="Fartøjets identifikationsnummer"></div><div><label>Motormærke</label><input id="suEngineBrand" placeholder="Fx Yamaha"></div><div><label>Motormodel</label><input id="suEngineModel" placeholder="Fx F150"></div><div><label>HK</label><input id="suEnginePower" type="number" inputmode="decimal" step="0.1" min="0" placeholder="Fx 9,9"></div><div><label>Motor serienr.</label><input id="suEngineSerial"></div><div><label>Motortimer</label><input id="suEngineHours" type="number" inputmode="decimal"></div></div><label class="privacy wide"><input id="suConsent" type="checkbox"> Jeg har læst privatlivspolitikken og er informeret om, hvordan mine oplysninger bruges.</label><button id="showPrivacySignup" class="privacy-linkbtn" type="button">Læs privatlivspolitikken før du opretter bruger</button><div class="login-actions"><button id="signup" type="button">Opret bruger</button><button id="cancelSignup" class="secondary" type="button">Tilbage</button></div><div id="signupMsg"></div></div><div class="version-stamp">MB BOATS Kunde · 2026-11-12 · v64 · BESKEDIKON</div></div></div>
+<div id="app" style="display:none">
+<div class="card">
+<div class="section-title"><div><div class="muted">Velkommen</div><b id="who"></b></div><button id="refresh" class="smallbtn">↻ Opdater</button></div>
+<div class="quickgrid">
+<button id="newService" class="alt">＋ Bestil service / reparation</button>
+<button id="showMotorTrade" class="secondary" type="button">⚙ Køb / salg af motorer</button>
+<button id="showShop" class="secondary" type="button">🛍 Butik</button>
+<a class="quick call" style="color:#fff" href="tel:+4574571486"><span>☎</span> Ring til MB BOATS</a>
+<button id="showProfile" class="secondary">👤 Min profil</button>
+<button id="showBoat" class="secondary">🚤 Mine fartøjer</button>
+</div>
+<div style="margin-top:8px"><button id="showNotifications" class="secondary">🔔 Beskeder & status <span id="messageBadge" class="msg-badge">0</span></button><button id="showHistory" class="secondary">🧾 Fakturaer</button><button id="showOffers" class="secondary" type="button">📄 Mine tilbud</button><button id="installApp" class="secondary" style="display:none">📲 Installer app</button><button id="pushToggle" class="secondary" type="button">🔔 Slå telefonbeskeder til</button><button id="logout" class="gray">Log ud</button><div id="pushStatus" class="muted" style="margin-top:7px;font-size:12px"></div></div>
+</div>
+<section id="motorTradeCard" class="card" style="display:none" aria-label="Køb og salg af motorer">
+  <div class="section-title"><h2>⚙ Køb / salg af motorer</h2><button id="motorTradeClose" type="button" class="gray smallbtn">Luk</button></div>
+  <p class="muted">Send en forespørgsel om en ny eller brugt motor. Dette er ikke en bestilling, handel eller faktura.</p>
+  <form id="motorTradeForm">
+    <label for="motorTradeAction">Jeg ønsker at</label>
+    <select id="motorTradeAction" required>
+      <option value="koeb">Købe motor</option>
+      <option value="salg">Sælge motor</option>
+    </select>
+    <label for="motorTradeCondition">Motorens stand</label>
+    <select id="motorTradeCondition" required>
+      <option value="ny">Ny</option>
+      <option value="brugt">Brugt</option>
+    </select>
+    <label for="motorTradeName">Motornavn / mærke og model</label>
+    <input id="motorTradeName" name="motorTradeName" maxlength="100" required placeholder="Fx Yamaha F150">
+    <label for="motorTradeSerial">Stelnummer / motornummer</label>
+    <input id="motorTradeSerial" name="motorTradeSerial" maxlength="100" required placeholder="Stel- eller serienummer">
+    <label for="motorTradeHp">HK (hestekræfter)</label>
+    <input id="motorTradeHp" name="motorTradeHp" type="number" min="0.1" max="3000" step="0.1" inputmode="decimal" required placeholder="Fx 150">
+    <button id="motorTradeSend" type="submit" class="alt">Send forespørgsel til MB BOATS</button>
+    <div id="motorTradeMsg" role="status" aria-live="polite"></div>
+  </form>
+  <p class="muted" style="font-size:12px">Din forespørgsel gemmes som en kundebesked i MB BOATS-databasen. Den opretter ikke en serviceordre eller faktura.</p>
+</section>
+<section id="shopCard" class="card" style="display:none" aria-label="Butik">
+  <div class="section-title"><h2>🛍 Butik</h2><button id="shopClose" type="button" class="gray smallbtn">Luk</button></div>
+  <p class="muted">Bådudstyr, både og påhængsmotorer. Betaling sker ved afhentning via bankoverførsel – der trækkes ikke penge automatisk.</p>
+  <div id="shopCategoryTabs" class="quickgrid" style="grid-template-columns:repeat(4,1fr)"></div>
+  <div id="shopProductList" style="margin-top:12px"></div>
+  <div id="shopCartBox" class="form-box" style="margin-top:14px;display:none">
+    <h3 style="margin-top:0">Din kurv</h3>
+    <div id="shopCartLines"></div>
+    <div class="totalbox" style="margin-top:10px"><div style="display:flex;justify-content:space-between"><b>Total inkl. moms</b><b id="shopCartTotal"></b></div></div>
+    <label>Bemærkning (valgfrit)</label><textarea id="shopNote" placeholder="Fx ønsket afhentningsdag..."></textarea>
+    <button id="shopSendOrder" class="alt" type="button">Send bestilling til MB BOATS</button>
+    <div id="shopOrderMsg" role="status" aria-live="polite"></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="section-title"><h3 style="margin:0">Mine butiksordrer</h3><button id="shopRefreshOrders" class="secondary smallbtn" type="button">↻ Opdater</button></div><div id="shopMyOrders"></div></div>
+</section>
+<div id="newMessageBanner" class="card new-message-banner">
+ <div id="newMessageLabel" class="new-label">NY BESKED</div>
+ <h3 id="newMessageTitle">Besked fra MB BOATS</h3>
+ <div id="newMessageBody" class="new-body"></div>
+ <div id="newMessageTime" class="new-time"></div>
+ <button id="openNewMessage" class="alt" type="button">🔔 Åbn beskeder</button>
+</div>
+<div id="privacyBanner" class="card privacy-banner"><strong>Privatlivspolitikken er opdateret</strong><div class="muted" style="margin-top:5px">Læs den opdaterede information om persondata, opbevaring og dine rettigheder.</div><button id="readPrivacyUpdate" class="secondary" type="button" style="margin-top:9px">Læs privatlivspolitikken</button></div>
+<div class="card"><div class="section-title"><h2>Mine aktuelle sager</h2><button id="refreshCases" class="secondary smallbtn">↻ Hent status</button></div><div class="section-note">Tryk på et blåt felt for at åbne hele sagen.</div><div id="activeCases"></div></div><div class="card" id="invoiceOverviewCard"><div class="section-title"><h2>🧾 Fakturaer klar til visning</h2><button id="showHistoryInvoices" class="secondary smallbtn">Se alle</button></div><div class="section-note">Tryk på den blå knap for at åbne fakturaen direkte.</div><div id="invoiceOverviewList"></div></div>
+<div class="card" id="customerOffersCard" style="display:none" aria-label="Mine tilbud"><div class="section-title"><h2>📄 Mine tilbud</h2><button id="closeOffers" class="secondary smallbtn" type="button">Luk</button></div><div class="section-note">Tilbud fra MB BOATS. Du bestemmer selv, om du vil godkende eller afvise. Ingen betaling trækkes automatisk.</div><div id="customerOffersList" role="status" aria-live="polite">Henter tilbud…</div><button id="refreshOffers" class="secondary" type="button" style="margin-top:12px">↻ Opdater tilbud</button></div>
+<div id="profileCard" class="card"><div class="section-title"><h2>Min profil</h2><button id="closeProfile" class="gray smallbtn">Luk</button></div>
+<label>Navn</label><input id="pfName"><label>Adresse</label><input id="pfAddress">
+<div class="info-grid"><div><label>Postnr.</label><input id="pfPostal"></div><div><label>By</label><input id="pfCity"></div></div>
+<label>Telefon</label><input id="pfPhone" type="tel"><label>E-mail</label><input id="pfEmail" type="email" readonly aria-readonly="true">
+<div class="form-box" style="margin-top:12px">
+ <h3 style="margin-top:0">Beskeder og påmindelser</h3>
+ <label style="display:flex;gap:10px;align-items:flex-start"><input id="serviceConsent" type="checkbox" style="width:auto;margin-top:3px"> <span><b>Servicepåmindelser</b><br><span class="muted">Påmindelser om service og vedligeholdelse i kundeappen.</span></span></label>
+ <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input id="marketingConsent" type="checkbox" style="width:auto;margin-top:3px"> <span><b>Tilbud og markedsføring</b><br><span class="muted">Frivilligt. Kan altid slås fra igen.</span></span></label>
+</div>
+<button id="saveProfile" class="alt">Gem profil og indstillinger</button><div class="actionbar"><button id="resetPasswordInApp" class="secondary">Skift adgangskode</button><button id="privacyInfo" class="secondary">Privatliv & data</button></div><div id="profileMsg"></div></div>
+<div id="boatCard" class="card"><div class="section-title"><h2>Mine både & vandscootere</h2><button id="closeBoat" class="gray smallbtn">Luk</button></div>
+<div class="section-note">Du kan have flere fartøjer og flere motorer på samme fartøj.</div>
+<div id="boatInfo"></div>
+<div class="vessel-actions"><button id="showAddBoat" class="alt" type="button">＋ Tilføj fartøj</button><button id="showAddEngine" class="secondary" type="button">＋ Tilføj motor</button></div>
+<div id="addBoatBox" class="form-box" style="display:none"><h3>Tilføj båd eller vandscooter</h3>
+<label>Type</label><select id="addBoatType"><option value="boat">Båd</option><option value="jetski">Vandscooter</option><option value="other">Andet fartøj</option></select>
+<label>Navn</label><input id="addBoatName" placeholder="Fx Vivi">
+<div class="info-grid"><div><label>Mærke</label><input id="addBoatManufacturer"></div><div><label>Model</label><input id="addBoatModel"></div></div>
+<div class="info-grid"><div><label>Årgang</label><input id="addBoatYear" type="number" inputmode="numeric"></div><div><label>Skrog-/WIN/HIN nr.</label><input id="addBoatHull"></div></div>
+<div class="actionbar"><button id="saveAddBoat" class="alt" type="button">Gem fartøj</button><button id="cancelAddBoat" class="gray" type="button">Annuller</button></div></div>
+<div id="addEngineBox" class="form-box" style="display:none"><h3>Tilføj motor</h3>
+<label>Tilhører motoren et fartøj?</label><select id="engineBoatSel"></select><div class="muted" style="margin-top:-8px;margin-bottom:10px">Vælg “Ingen båd – løs motor”, hvis motoren ikke hører til et af dine fartøjer.</div>
+<label>Navn på motor (valgfrit)</label><input id="addEngineName" placeholder="Fx Motor 1 / Bagbord">
+<div class="info-grid"><div><label>Mærke</label><input id="addEngineBrand" placeholder="Fx Yamaha"></div><div><label>Model</label><input id="addEngineModel" placeholder="Fx F150"></div></div>
+<div class="info-grid"><div><label>HK</label><input id="addEnginePower" type="number" inputmode="decimal" step="0.1" min="0" placeholder="Fx 9,9"></div><div><label>Serienr.</label><input id="addEngineSerial"></div></div>
+<label>Motortimer</label><input id="addEngineHours" type="number" inputmode="decimal" step="0.1">
+<label class="checkline"><input id="addEnginePrimary" type="checkbox"> Primær motor på fartøjet</label>
+<div class="actionbar"><button id="saveAddEngine" class="alt" type="button">Gem motor</button><button id="cancelAddEngine" class="gray" type="button">Annuller</button></div></div>
+<div id="boatMsg"></div></div>
+<div id="historyCard" class="card" style="display:none"><div class="section-title"><h2>🧾 Afsluttede services & faktura</h2><div class="section-note">Åbn faktura direkte fra listen herunder.</div><button id="closeHistory" class="gray smallbtn">Luk</button></div><div id="historyList"></div></div><div id="notificationsCard" class="card"><div class="section-title"><h2>Beskeder & status</h2><div><button id="refreshNotifications" class="secondary smallbtn">↻ Hent nye</button> <button id="closeNotifications" class="gray smallbtn">Luk</button></div></div><div id="notifications"></div></div>
+<div id="newServiceCard" class="card" style="display:none"><h2>Bestil service / reparation</h2><label>Fartøj</label><select id="boatSel"></select><label>Motor / hvad skal serviceres?</label><select id="engineSel"><option value="">Hele det valgte fartøj / ingen bestemt motor</option></select><div class="muted" style="margin-top:-8px;margin-bottom:10px">Du kan vælge en motor fra et andet af dine fartøjer. Appen skifter automatisk til den båd/jolle motoren hører til.</div><div id="serviceTargetSummary" class="notice" style="margin:0 0 14px"></div><label>Hvad skal vi lave? <span class="muted">(vælg gerne flere)</span></label>
+<div id="serviceChoices" class="service-choices">
+<label><input type="checkbox" name="serviceType" value="Årligt serviceeftersyn"> Årligt serviceeftersyn</label>
+<label><input type="checkbox" name="serviceType" value="Motorservice"> Motorservice</label>
+<label><input type="checkbox" name="serviceType" value="Reparation / fejlsøgning"> Reparation / fejlsøgning</label>
+<label><input type="checkbox" name="serviceType" value="Vinterklargøring"> Vinterklargøring</label>
+<label><input type="checkbox" name="serviceType" value="Forårsklargøring"> Forårsklargøring</label>
+<label><input type="checkbox" name="serviceType" value="El-fejl / elektronik"> El-fejl / elektronik</label>
+<label><input type="checkbox" name="serviceType" value="Brændstof / motorproblem"> Brændstof / motorproblem</label>
+<label><input type="checkbox" name="serviceType" value="Gear / propel / trim"> Gear / propel / trim</label>
+<label><input type="checkbox" name="serviceType" value="Skade på båd"> Skade på båd</label>
+<label><input id="serviceOtherCheck" type="checkbox" name="serviceType" value="Andet"> Andet</label>
+</div><div id="serviceOtherBox" style="display:none;margin-top:8px"><label>Beskriv hvad du ønsker hjælp til</label><textarea id="serviceOtherText" placeholder="Skriv problemet eller opgaven her..."></textarea></div><label>Ønsket dato</label><input id="date" type="date"><label>Hvor vigtigt er det?</label><select id="urgency"><option value="normal">Normal</option><option value="urgent">Haster</option><option value="immobile">Fartøjet kan ikke bruges / sejle</option></select><label>Kontakt mig helst via</label><select id="contactPref"><option value="phone">Telefon</option><option value="email">E-mail</option><option value="app">Besked i appen</option></select><label>Bemærkning / beskriv problemet</label><textarea id="note" placeholder="Fortæl hvad der skal laves, fejl, lyde eller andre oplysninger..."></textarea><label>Foto af skade/fejl (valgfrit)</label><div class="photo-actions">
+<label>📷 Tag foto<input id="cameraInput" type="file" accept="image/*" capture="environment"></label>
+<label>🖼️ Vælg billeder<input id="servicePhotos" type="file" accept="image/*" multiple></label>
+</div><div id="photoCount" class="photo-count">Ingen billeder valgt</div><div id="photoPreview" class="photo-preview"></div><div class="muted">Billederne gemmes privat på servicesagen og kan ses af MB BOATS.</div><div class="actionbar"><button id="sendService" class="alt">Send til MB BOATS</button><button id="cancelNew" class="gray">Annuller</button><div id="serviceMsg"></div></div>
+</div>
+<div class="card"><h2>Mine servicesager</h2><div id="cases"></div></div><div class="card"><h3>Kontakt MB BOATS</h3><div class="muted">Har du spørgsmål til din båd eller en servicesag?</div><div class="quickgrid"><a class="quick call" style="color:#fff" href="tel:+4574571486"><span>☎</span> Ring 74 57 14 86</a><a class="quick" href="mailto:mail@mbboats.dk"><span>✉</span> Send e-mail</a></div><div class="muted" style="margin-top:10px">Hejsagervej 34 · 6100 Haderslev</div></div>
+<div id="caseView" style="display:none">
+<div class="card"><button id="back" class="gray">← Tilbage til overblik</button><div class="muted" style="margin-top:10px;font-weight:800">HELE SAGEN</div><h2 id="caseTitle"></h2><div id="caseMeta" class="muted"></div><div id="priceBox"></div><div class="actionbar"><button id="editBookingBtn" class="secondary" type="button" style="display:none">✏️ Rediger bestilling</button></div><div id="caseEditResult"></div></div>
+<div id="editBookingCard" class="card" style="display:none">
+  <div class="section-title"><h3>Rediger bestilling</h3><button id="closeEditBooking" class="gray smallbtn" type="button">Luk</button></div>
+  <div class="section-note">Du kan ændre bestillingen, indtil værkstedet går i gang med sagen.</div>
+  <label>Service / opgave</label><input id="editServiceType" maxlength="250">
+  <div class="info-grid">
+    <div><label>Ønsket dato</label><input id="editPreferredDate" type="date"></div>
+    <div><label>Ønsket tidspunkt</label><input id="editPreferredTime" type="time"></div>
+  </div>
+  <label>Motor (valgfrit)</label><select id="editEngineSel"></select>
+  <div class="info-grid">
+    <div><label>Prioritet</label><select id="editUrgency"><option>Normal</option><option>Haster</option><option>Fartøjet kan ikke bruges / sejle</option></select></div>
+    <div><label>Kontakt mig helst via</label><select id="editContactPref"><option>Telefon</option><option>E-mail</option><option>Besked i appen</option></select></div>
+  </div>
+  <label>Bemærkning</label><textarea id="editCustomerNote" placeholder="Tilføj eller ret oplysninger om opgaven..."></textarea>
+  <div class="actionbar"><button id="saveEditBooking" class="alt" type="button">Gem ændringer</button><button id="cancelEditBooking" class="gray" type="button">Annuller</button></div>
+  <div id="editBookingMsg"></div>
+</div>
+<div class="card"><h3>Forløb</h3><div id="caseDates" class="info-grid"></div><div id="diagnosisBox"></div><div id="statusText" class="muted"></div><div id="statusLine" class="statusline"></div><div class="actionbar"><button id="approveEstimate" class="alt" style="display:none">✓ Godkend prisoverslag</button><a class="quick call" style="color:#fff" href="tel:+4574571486"><span>☎</span> Ring om sagen</a></div><div id="approveMsg"></div></div><div class="card"><h3>Udført arbejde og varer</h3><div id="work"></div></div>
+<div id="invoiceCard" class="card invoice-card"><div class="invoice-brand">
+  <img src="./kunde-icon-192.png" alt="MB BOATS logo">
+  <div><strong>MB BOATS</strong><span>M.B. BOATS &amp; SAT-COM ApS<br>CVR 14839291 · Tlf. (+45) 74 57 14 86<br>Hejsagervej 34 · 6100 Haderslev</span></div>
+</div><div class="invoice-head"><div><h3 id="invoiceTitle">🧾 Faktura</h3><div id="invoiceSubtitle" class="muted">Detaljer for servicesagen</div></div><div id="invoiceNo" class="invoice-no"></div></div><div id="invoiceMeta" class="invoice-meta"></div><div id="invoiceLines" class="invoice-lines"></div><div id="invoiceSummary" class="invoice-summary"></div><div id="invoicePayment"></div><div class="invoice-actions"><button id="printInvoice" class="alt" type="button">🖨️ Print / gem som PDF</button><button id="invoiceBack" class="secondary" type="button">↑ Til toppen af sagen</button></div><div class="invoice-note">Oplysningerne kommer fra serviceordren. Endelig fakturering og bogføring håndteres særskilt af MB BOATS.</div></div>
+<div class="card"><h3>Fotos på sagen</h3><div id="casePhotos" class="case-photos"></div><div id="casePhotosMsg" class="photo-loading"></div></div><div class="card"><h3>Chat med værkstedet</h3><div id="chat" class="chat"></div><textarea id="message" placeholder="Skriv til MB BOATS..."></textarea><button id="sendMsg" class="alt">Send besked</button><div id="chatMsg"></div></div>
+</div>
+<div class="version-stamp">MB BOATS Kunde · 2026-11-12 · v64 · BESKEDIKON</div></div></main>
+<div id="privacyModal" class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+  <div class="privacy-dialog">
+    <div class="privacy-top">
+      <h2 id="privacyTitle">Privatliv & dine data</h2>
+      <button id="closePrivacy" class="smallbtn" type="button">Luk</button>
+    </div>
+    <div class="privacy-body">
+      <div class="privacy-contact">
+        <b>Dataansvarlig</b><br>
+        M.B. BOATS & SAT-COM ApS · CVR 14839291<br>
+        Hejsagervej 34A, 6100 Haderslev<br>
+        E-mail: <a href="mailto:mail@mbboats.dk">mail@mbboats.dk</a> · Telefon: <a href="tel:+4574571486">+45 74 57 14 86</a>
+      </div>
+
+      <h3>Hvilke oplysninger behandler vi?</h3>
+      <p>Vi behandler de oplysninger, du selv giver i appen, og oplysninger der opstår i forbindelse med dit kundeforhold: navn, adresse, telefon, e-mail, oplysninger om både/vandscootere og motorer, servicebookinger, servicehistorik, beskeder, billeder, faktura-/prisoplysninger og status på værkstedsopgaver. Der kan også blive registreret tekniske sikkerheds- og driftslogs hos vores systemleverandører.</p>
+
+      <h3>Hvorfor bruger vi oplysningerne?</h3>
+      <ul>
+        <li>For at oprette og administrere din konto og levere service/reparation, som du bestiller.</li>
+        <li>For at kommunikere om bookinger, status, afhentning, service og faktura.</li>
+        <li>For at opfylde lovkrav, bl.a. bogførings- og dokumentationskrav.</li>
+        <li>For at beskytte appen, kunderne og værkstedet mod misbrug og sikkerhedsproblemer.</li>
+      </ul>
+      <p>Det primære behandlingsgrundlag er opfyldelse af aftale/foranstaltninger før aftale og retlige forpligtelser. Nødvendig drift og sikkerhed kan desuden ske på baggrund af legitim interesse. Hvis vi senere indfører frivillig markedsføring, skal det håndteres særskilt.</p>
+
+      <h3>Hvem kan få adgang?</h3>
+      <p>Kun relevante medarbejdere hos MB BOATS og vores nødvendige databehandlere/systemleverandører. Appens database, login og filopbevaring leveres af Supabase. Projektets primære database-, Auth- og Storage-data er placeret i EU-regionen <b>eu-west-1 (Irland)</b>. Hjemmesidens hostingudbyder kan behandle almindelige tekniske web-/serverlogs. Oplysninger kan også udleveres til myndigheder, hvis loven kræver det.</p>
+
+      <h3>Hvor længe gemmer vi data?</h3>
+      <p>Kontakt-, konto-, fartøjs-, besked-, foto- og servicedata gemmes kun, så længe de er nødvendige for det aktive kundeforhold, en igangværende service, garanti/reklamation, tvist eller anden saglig dokumentation. Når oplysninger ikke længere er nødvendige, skal de slettes eller anonymiseres. Regnskabsmateriale, som er omfattet af bogføringsreglerne, kan skulle opbevares i indeværende regnskabsår og yderligere 5 år.</p>
+
+      <h3>Login, cookies og lokal lagring</h3>
+      <p>Appen bruger lokal lagring i din browser til den nødvendige login-session. Der er ikke indbygget reklame- eller marketingtracking i denne app. Login-sessionen kan fjernes ved at logge ud og rydde browserens data.</p>
+
+      <h3>Dine rettigheder</h3>
+      <p>Du kan bl.a. anmode om indsigt, rettelse, sletning, begrænsning, indsigelse og i relevante tilfælde dataportabilitet. Sletning er ikke altid mulig med det samme, hvis MB BOATS er juridisk forpligtet til at beholde bestemte oplysninger, fx regnskabsmateriale. Du kan klage til Datatilsynet, hvis du mener, at dine personoplysninger behandles forkert.</p>
+
+      <div id="privacyLoggedInActions" style="display:none">
+        <div class="privacy-box">
+          <h3 style="margin-top:0">Mine data</h3>
+          <div class="privacy-actions">
+            <button id="exportMyData" class="alt" type="button">⬇ Hent mine appdata</button>
+            <button id="ackPrivacy" class="secondary" type="button">✓ Jeg har læst politikken</button>
+          </div>
+          <div class="privacy-note">Eksporten er en selvbetjent kopi af dine appdata i JSON-format. En formel indsigtsanmodning kan sendes nedenfor.</div>
+          <div id="privacyActionMsg"></div>
+        </div>
+
+        <div class="privacy-box">
+          <h3 style="margin-top:0">Send en rettighedsanmodning</h3>
+          <label>Type</label>
+          <select id="privacyRequestType">
+            <option value="access">Indsigt</option>
+            <option value="deletion">Sletning</option>
+            <option value="correction">Rettelse</option>
+            <option value="restriction">Begrænsning</option>
+            <option value="objection">Indsigelse</option>
+            <option value="portability">Dataportabilitet</option>
+          </select>
+          <label>Evt. besked</label>
+          <textarea id="privacyRequestMessage" placeholder="Beskriv gerne hvad anmodningen handler om..."></textarea>
+          <button id="sendPrivacyRequest" class="alt" type="button">Send anmodning til MB BOATS</button>
+          <div id="privacyRequestMsg"></div>
+          <div id="privacyRequestList" class="privacy-request-list"></div>
+        </div>
+      </div>
+
+      <div class="privacy-box">
+        <b>Version:</b> 7. oktober 2026 · v1<br>
+        Kontakt MB BOATS på <a href="mailto:mail@mbboats.dk">mail@mbboats.dk</a>, hvis du har spørgsmål om persondata.
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const URL="https://jkpddcypiupgsrmelarp.supabase.co",KEY="sb_publishable_tCh9820GcEekEU_j6gOJfQ_ZtK1uhiV",CREATE=URL+'/functions/v1/customer-create-service',UPDATE_SERVICE=URL+'/functions/v1/customer-update-service',EXPORT_DATA=URL+'/functions/v1/customer-export-data',UPDATE_CONSENTS=URL+'/functions/v1/customer-update-consents',SK='mb_customer_chat',PRIVACY_VERSION='2026-10-07-v1',VAPID_PUBLIC='BKZlDOX8zzlUWamqKzPCAJ-o8cRemEKnMnpaWglm0KY5DtJRQUqKEJgcNSaKaH8ORvb9GInTAVdHVzQDjHl0RmI';
+// V62: Bekræftede betalingsoplysninger. Ingen adgang til e-conomic.
+const MB_V62_PAYMENT={reg:'7932',account:'1016788'};
+let session=null,user=null,profile={},consents={service_consent:false,marketing_consent:false},boats=[],engines=[],orders=[],messages=[],notifications=[],privacyRequests=[],selectedOrderId=null;
+let profileDirty=false,serviceDirty=false,pendingServiceRequestKey=null;
+const $=id=>document.getElementById(id),same=(a,b)=>String(a||'')===String(b||''),money=v=>new Intl.NumberFormat('da-DK',{style:'currency',currency:'DKK'}).format(Number(v||0)),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st=s=>({requested:'Modtaget',confirmed:'Bekræftet',in_progress:'På værksted',waiting_parts:'Afventer dele',ready_for_pickup:'Klar til afhentning',completed:'Afsluttet',cancelled:'Annulleret'}[s]||s);
+async function refreshSessionIfNeeded(force=false){
+ if(!session?.refresh_token)return;
+ const exp=Number(session?.expires_at||0);
+ if(!force && (!exp || exp*1000>Date.now()+60000))return;
+ const r=await fetch(URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:session.refresh_token})});
+ const t=await r.text();let b={};try{b=t?JSON.parse(t):{}}catch{}
+ if(!r.ok||!b.access_token)throw new Error(b.message||b.msg||'Din login-session er udløbet. Log ind igen.');
+ session=b;user=b.user||user;localStorage.setItem(SK,JSON.stringify(session));
+}
+const vesselTypeLabel=t=>t==='jetski'?'Vandscooter':(t==='other'?'Jolle / andet fartøj':'Båd');
+const boatLabel=b=>[vesselTypeLabel(b?.vessel_type),b?.boat_name,b?.manufacturer,b?.model].filter(Boolean).join(' · ');
+const engineLabel=e=>[e?.engine_name,e?.engine_brand,e?.engine_model,e?.engine_power_hp!=null?Number(e.engine_power_hp).toLocaleString('da-DK',{maximumFractionDigits:2})+' HK':''].filter(Boolean).join(' · ')||'Motor';
+function enginesForBoat(boatId){return engines.filter(e=>same(e.boat_id,boatId))}
+function selectedOrPrimaryEngine(o,b){
+ return engines.find(e=>same(e.id,o?.engine_id)) || enginesForBoat(b?.id).find(e=>e.is_primary) || (enginesForBoat(b?.id).length===1?enginesForBoat(b?.id)[0]:null);
+}
+function updateServiceTargetSummary(){
+ const box=$('serviceTargetSummary');if(!box)return;
+ const boat=boats.find(b=>same(b.id,$('boatSel')?.value));
+ const engine=engines.find(e=>same(e.id,$('engineSel')?.value));
+ if(engine){
+   const eb=boats.find(b=>same(b.id,engine.boat_id));
+   box.innerHTML='<b>✓ Service på motor:</b> '+esc(engineLabel(engine))+'<br><span class="muted">'+esc(eb?boatLabel(eb):'Motor uden fartøj')+'</span>';
+ }else if(boat){
+   box.innerHTML='<b>Service på hele fartøjet:</b> '+esc(boatLabel(boat))+'<br><span class="muted">Ingen bestemt motor valgt.</span>';
+ }else{
+   box.textContent='Vælg fartøj eller motor.';
+ }
+}
+function refreshEngineSelect(){
+ const sel=$('engineSel');if(!sel)return;
+ const previous=sel.value;
+ const assigned=engines.filter(e=>e.boat_id && boats.some(b=>same(b.id,e.boat_id)));
+ const options=assigned.map(e=>{
+   const b=boats.find(x=>same(x.id,e.boat_id));
+   return `<option value="${esc(e.id)}">${esc(engineLabel(e))} — ${esc(b?boatLabel(b):'Ukendt fartøj')}</option>`;
+ }).join('');
+ sel.innerHTML='<option value="">Hele det valgte fartøj / ingen bestemt motor</option>'+options;
+ if(previous && assigned.some(e=>same(e.id,previous)))sel.value=previous;
+ updateServiceTargetSummary();
+}
+function renderBoatManager(){
+ const box=$('boatInfo');if(!box)return;
+ const boatHtml=boats.map(b=>{
+   const es=enginesForBoat(b.id);
+   const engineHtml=es.length?`<div class="engine-list">${es.map(e=>`<div class="engine-item"><b>⚙ ${esc(engineLabel(e))}</b>${e.is_primary?` <span class="pill">Primær</span>`:''}<div class="muted">${esc([e.engine_serial_number?'Serienr. '+e.engine_serial_number:'',e.engine_hours!=null?'Motortimer '+e.engine_hours:''].filter(Boolean).join(' · '))}</div></div>`).join('')}</div>`:'<div class="muted" style="margin-top:8px">Ingen motor registreret endnu.</div>';
+   return `<div class="vessel-card"><div class="vessel-head"><div><span class="pill">${esc(vesselTypeLabel(b.vessel_type))}</span><div class="vessel-title">${esc(b.boat_name||b.model||'Fartøj')}</div><div class="muted">${esc([b.manufacturer,b.model,b.model_year].filter(Boolean).join(' · '))}</div></div><button class="secondary smallbtn" type="button" data-add-engine-for="${esc(b.id)}">＋ Motor</button></div><div class="info-grid" style="margin-top:9px"><div class="info"><small>Skrog-/WIN/HIN</small><b>${esc(b.hull_number||'Ikke udfyldt')}</b></div><div class="info"><small>Næste service</small><b>${b.next_service_at?new Date(b.next_service_at).toLocaleDateString('da-DK'):'Ikke planlagt'}</b></div></div>${engineHtml}</div>`;
+ }).join('');
+ const loose=engines.filter(e=>!e.boat_id);
+ const looseHtml=loose.length?`<div class="vessel-card" style="border:2px solid #b9d9f5"><div class="vessel-head"><div><span class="pill">Løs motor</span><div class="vessel-title">Motorer uden båd</div><div class="muted">Knyt en løs motor til den rigtige båd/jolle her.</div></div><button class="secondary smallbtn" type="button" data-add-engine-for="__none__">＋ Motor</button></div><div class="engine-list">${loose.map(e=>`<div class="engine-item"><b>⚙ ${esc(engineLabel(e))}</b><div class="muted">${esc([e.engine_serial_number?'Serienr. '+e.engine_serial_number:'',e.engine_hours!=null?'Motortimer '+e.engine_hours:''].filter(Boolean).join(' · '))}</div>${boats.length?`<div style="margin-top:10px"><label style="margin:0 0 6px">Knyt til båd/jolle</label><select data-link-engine-select="${esc(e.id)}">${boats.map(b=>`<option value="${esc(b.id)}">${esc(boatLabel(b))}</option>`).join('')}</select><button class="alt" type="button" style="margin-top:8px;width:100%" data-link-engine="${esc(e.id)}">Knyt motor til valgt fartøj</button></div>`:'<div class="muted" style="margin-top:8px">Opret først en båd eller jolle, så kan motoren knyttes til den.</div>'}</div>`).join('')}</div></div>`:'';
+ box.innerHTML=(boatHtml+looseHtml)||'<div class="empty">Du har endnu ingen fartøjer eller motorer registreret.</div>';
+}
+
+
+async function linkLooseEngineToBoat(engineId,boatId){
+ const msg=$('boatMsg');
+ if(!engineId||!boatId)throw new Error('Vælg en båd eller jolle.');
+ const e=engines.find(x=>same(x.id,engineId));
+ const b=boats.find(x=>same(x.id,boatId));
+ if(!e)throw new Error('Motoren blev ikke fundet.');
+ if(!b)throw new Error('Fartøjet blev ikke fundet.');
+ const current=enginesForBoat(boatId);
+ const makePrimary=current.length===0;
+ await rest('boat_engines?id=eq.'+encodeURIComponent(engineId),{
+   method:'PATCH',
+   headers:{Prefer:'return=minimal'},
+   body:JSON.stringify({boat_id:boatId,is_primary:makePrimary,updated_at:new Date().toISOString()})
+ });
+ await load();
+ if(msg){
+   msg.className='ok';
+   msg.textContent='✓ Motoren er nu knyttet til '+(b.boat_name||b.model||'fartøjet')+'.';
+   msg.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+}
+const privacyTypeLabel=t=>({access:'Indsigt',deletion:'Sletning',correction:'Rettelse',restriction:'Begrænsning',objection:'Indsigelse',portability:'Dataportabilitet'}[t]||t);
+const privacyStatusLabel=s=>({received:'Modtaget',in_progress:'Under behandling',completed:'Afsluttet',rejected:'Afvist'}[s]||s);
+function renderPrivacyRequests(){
+ const box=$('privacyRequestList');if(!box)return;
+ box.innerHTML=privacyRequests.length?privacyRequests.map(r=>`<div class="privacy-request"><b>${esc(privacyTypeLabel(r.request_type))}</b> · ${esc(privacyStatusLabel(r.status))}<div class="muted">${r.created_at?new Date(r.created_at).toLocaleString('da-DK'):''}</div>${r.message?`<div style="margin-top:5px">${esc(r.message)}</div>`:''}</div>`).join(''):'<div class="muted">Du har ingen åbne privatlivsanmodninger.</div>';
+}
+function openPrivacy(){
+ const modal=$('privacyModal');if(!modal)return;
+ modal.style.display='block';document.body.style.overflow='hidden';
+ $('privacyLoggedInActions').style.display=user?'block':'none';
+ if(user)renderPrivacyRequests();
+}
+function closePrivacy(){const modal=$('privacyModal');if(modal)modal.style.display='none';document.body.style.overflow=''}
+async function downloadMyData(){
+ await refreshSessionIfNeeded(false);
+ const run=()=>fetch(EXPORT_DATA,{method:'GET',headers:{Authorization:'Bearer '+session.access_token,apikey:KEY}});
+ let r=await run();
+ if(r.status===401&&session?.refresh_token){await refreshSessionIfNeeded(true);r=await run()}
+ const text=await r.text();let data=null;try{data=text?JSON.parse(text):null}catch{}
+ if(!r.ok)throw new Error(data?.error||'Kunne ikke hente dine data');
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=globalThis.URL.createObjectURL(blob);a.download='mb-boats-mine-data-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{globalThis.URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+
+const RECOVERY_REDIRECT='https://kunde.prøvesiden.dk/';
+async function auth(path,opt={}){const h={apikey:KEY,'Content-Type':'application/json',...(opt.headers||{})};if(session?.access_token)h.Authorization='Bearer '+session.access_token;const r=await fetch(URL+'/auth/v1'+path,{...opt,headers:h});const t=await r.text();let b={};try{b=t?JSON.parse(t):{}}catch{}if(!r.ok)throw new Error(b.message||b.msg||('HTTP '+r.status));return b}
+async function rest(path,opt={}){
+ await refreshSessionIfNeeded(false);
+ const run=async()=>{const h={apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',...(opt.headers||{})};return fetch(URL+'/rest/v1/'+path,{cache:'no-store',...opt,headers:h})};
+ let r=await run();
+ if(r.status===401&&session?.refresh_token){await refreshSessionIfNeeded(true);r=await run()}
+ const t=await r.text();let b=null;try{b=t?JSON.parse(t):null}catch{b=t}
+ if(!r.ok){
+  const raw=(b&&b.message)||('HTTP '+r.status);
+  const friendly={
+    engine_not_found:'Motoren blev ikke fundet på det valgte fartøj.',
+    order_not_found:'Servicesagen blev ikke fundet.',
+    order_locked:'Bestillingen kan ikke længere ændres, fordi værkstedet er begyndt på sagen.',
+    boat_not_found:'Fartøjet blev ikke fundet.',
+    not_authenticated:'Du er ikke logget ind. Log ind igen.',
+    invalid_service_type:'Service/opgave er ugyldig.'
+  };
+  throw new Error(friendly[raw]||raw);
+ }
+ return b
+}
+function canAutoRefreshCustomer(){
+ const a=document.activeElement;
+ const editing=!!(a&&a.matches?.('input,textarea,select,[contenteditable="true"]'));
+ return !profileDirty&&!serviceDirty&&!editing;
+}
+document.addEventListener('input',e=>{if(e.target.closest?.('#profileCard'))profileDirty=true;if(e.target.closest?.('#newServiceCard')){serviceDirty=true;pendingServiceRequestKey=null}});
+document.addEventListener('change',e=>{if(e.target.closest?.('#profileCard'))profileDirty=true;if(e.target.closest?.('#newServiceCard')){serviceDirty=true;pendingServiceRequestKey=null}});
+function renderCases(){const visibleOrders=orders.filter(o=>o.status!=='cancelled');$('cases').innerHTML=visibleOrders.length?visibleOrders.map(o=>{const b=boats.find(x=>same(x.id,o.boat_id));return `<div class="case" data-order="${o.id}"><span class="badge">${st(o.status)}</span><b style="display:block;margin-top:5px">${o.service_type||'Service'}</b><div class="muted">${[b?.boat_name,b?.manufacturer,b?.model].filter(Boolean).join(' · ')} · ordre ${o.id.slice(0,8)}</div>${o.total_incl_vat!=null?`<div class="price">${money(o.total_incl_vat)}</div><div class="muted">inkl. moms</div>`:''}</div>`}).join(''):'Ingen servicesager endnu.';document.querySelectorAll('[data-order]').forEach(x=>x.onclick=()=>openCase(x.dataset.order))}
+
+function parseBookingNote(note){
+ const lines=String(note||'').split('\n').map(x=>x.trim()).filter(Boolean);
+ let urgency='Normal',contact='Telefon';
+ const free=[];
+ for(const line of lines){
+  if(line.startsWith('Prioritet:'))urgency=line.slice('Prioritet:'.length).trim()||'Normal';
+  else if(line.startsWith('Kontakt:'))contact=line.slice('Kontakt:'.length).trim()||'Telefon';
+  else if(line.startsWith('Motor:')){}
+  else free.push(line);
+ }
+ return {urgency,contact,note:free.join('\n')};
+}
+function fillEditEngineSelect(order){
+ const sel=$('editEngineSel');if(!sel)return;
+ const rows=enginesForBoat(order.boat_id);
+ sel.innerHTML='<option value="">Hele fartøjet / ingen bestemt motor</option>'+rows.map(e=>`<option value="${esc(e.id)}">${esc(engineLabel(e))}${e.is_primary?' · Primær':''}</option>`).join('');
+ sel.value=order.engine_id||'';
+}
+function openEditBooking(){
+ const o=orders.find(x=>same(x.id,selectedOrderId));if(!o)return;
+ if(!['requested','confirmed'].includes(String(o.status||'').toLowerCase())){
+  $('caseEditResult').className='err';$('caseEditResult').textContent='Bestillingen kan ikke længere redigeres, fordi værkstedet er begyndt at behandle sagen.';return;
+ }
+ const parsed=parseBookingNote(o.customer_note);
+ $('editServiceType').value=o.service_type||'';
+ $('editPreferredDate').value=o.preferred_date||'';
+ $('editPreferredTime').value=o.preferred_time||'';
+ fillEditEngineSelect(o);
+ $('editUrgency').value=[...$('editUrgency').options].some(x=>x.value===parsed.urgency)?parsed.urgency:'Normal';
+ $('editContactPref').value=[...$('editContactPref').options].some(x=>x.value===parsed.contact)?parsed.contact:'Telefon';
+ $('editCustomerNote').value=parsed.note||'';
+ $('editBookingMsg').className='';$('editBookingMsg').textContent='';
+ $('caseEditResult').className='';$('caseEditResult').textContent='';
+ $('editBookingCard').style.display='block';
+ $('editBookingCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderCase(){
+ const o=orders.find(x=>same(x.id,selectedOrderId));if(!o)return;const b=boats.find(x=>same(x.id,o.boat_id));const e=selectedOrPrimaryEngine(o,b);
+ $('caseTitle').textContent=(o.service_type||'Service')+' · '+st(o.status);$('chatMsg').className=o.status==='completed'?'notice':'';$('chatMsg').textContent=o.status==='completed'?'Sagen er afsluttet, men beskeder til MB BOATS er stadig åbne.':'';$('caseMeta').textContent=[boatLabel(b),e?engineLabel(e):''].filter(Boolean).join(' · ');
+ const canEditBooking=['requested','confirmed'].includes(String(o.status||'').toLowerCase());
+ $('editBookingBtn').style.display=canEditBooking?'inline-block':'none';
+ if(!canEditBooking)$('editBookingCard').style.display='none';
+ const steps=['Modtaget','Bekræftet','På værksted','Klar','Afsluttet'];const ix={requested:0,confirmed:1,in_progress:2,waiting_parts:2,ready_for_pickup:3,completed:4,cancelled:0}[o.status]??0;
+ $('statusText').textContent=st(o.status)+(o.check_in_date?' · Indleveret '+new Date(o.check_in_date).toLocaleDateString('da-DK'):'')+(o.pickup_date?' · Afhentning '+new Date(o.pickup_date).toLocaleDateString('da-DK'):'');
+ $('caseDates').innerHTML=[
+   o.requested_at?['Oprettet',new Date(o.requested_at).toLocaleDateString('da-DK')]:null,
+   o.preferred_date?['Ønsket dato',new Date(o.preferred_date).toLocaleDateString('da-DK')]:null,
+   o.check_in_date?['Indleveret',new Date(o.check_in_date).toLocaleDateString('da-DK')]:null,
+   o.pickup_date?['Afhentning',new Date(o.pickup_date).toLocaleDateString('da-DK')]:null
+ ].filter(Boolean).map(x=>`<div class="info"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('');
+ const diag='';
+ $('diagnosisBox').innerHTML='';
+
+ $('statusLine').innerHTML=steps.map((x,i)=>`<span class="statusdot ${i<=ix?'on':''}" title="${x}"></span>`).join('');
+ $('approveEstimate').style.display=(o.total_incl_vat!=null && !['completed','cancelled'].includes(o.status))?'inline-block':'none';
+
+ const cancelled=String(o.status||'').toLowerCase()==='cancelled';
+ $('priceBox').innerHTML=o.total_incl_vat!=null?`<div class="totalbox" style="margin-top:10px"><div class="price">${money(o.total_incl_vat)}</div><div>Samlet inkl. moms</div><div class="muted">Ekskl. moms ${money(o.total_ex_vat)} · Moms ${money(o.vat_amount)}</div>${cancelled?'<div class="muted" style="margin-top:8px">Sagen er annulleret – der vises ingen faktura.</div>':'<button id="showInvoice" class="alt" type="button" style="margin-top:10px;width:100%">🧾 Se faktura</button>'}</div>`:'';
+ const items=o.service_order_items||[],mats=o.service_order_materials||[];
+ $('work').innerHTML=(items.length?'<b>Servicepunkter</b>'+items.map(i=>`<div class="line">${i.completed?'✓':'•'} ${i.description}${i.amount_ex_vat?` · ${money(i.amount_ex_vat)} ekskl. moms`:''}</div>`).join(''):'')+(mats.length?'<b style="display:block;margin-top:12px">Varer</b>'+mats.map(m=>`<div class="line">${m.description} · ${m.quantity} × ${money(m.unit_price_ex_vat)} = <b>${money(Number(m.quantity)*Number(m.unit_price_ex_vat))}</b> ekskl. moms</div>`).join(''):'')+(o.labor_hours?`<div class="line"><b>Arbejdsløn:</b> ${o.labor_hours} timer × ${money(o.labor_rate)} = ${money(Number(o.labor_hours||0)*Number(o.labor_rate||0))}</div>`:'')||'<span class="muted">Værkstedet har ikke registreret udført arbejde endnu.</span>';
+ renderInvoice(o,b);
+ const showInvoiceBtn=$('showInvoice');
+ if(showInvoiceBtn)showInvoiceBtn.onclick=()=>{
+   const card=$('invoiceCard');
+   if(card){card.style.display='block';card.scrollIntoView({behavior:'smooth',block:'start'});}
+ };
+ const ms=messages.filter(m=>same(m.order_id,o.id));
+ const visibleMs=ms.map(m=>({...m,displayBody:String(m.body||'').split('\n').filter(line=>!line.startsWith('Foto: ')).join('\n').trim()})).filter(m=>m.displayBody);
+ $('chat').innerHTML=visibleMs.map(m=>`<div class="bubble ${m.sender_id===user.id?'me':(m.sender_role==='staff'?'staff':'')}">${esc(m.displayBody).replace(/\n/g,'<br>')}<small>${m.sender_role==='customer'?'Dig':'MB BOATS'} · ${new Date(m.created_at).toLocaleString('da-DK')}</small></div>`).join('')||'<div class="muted">Ingen beskeder endnu.</div>';$('chat').scrollTop=$('chat').scrollHeight;
+ renderCasePhotos(o.id,ms).catch(()=>{});
+}
+
+
+function invoiceDate(o){const raw=o.completed_at||o.pickup_date||o.requested_at;return raw?new Date(raw).toLocaleDateString('da-DK'):'—'}
+function invoiceRef(o){return 'MB-'+String(o.id||'').replace(/-/g,'').slice(0,10).toUpperCase()}
+function invoiceWorkRows(o){
+ const rows=[];
+ (o.service_order_items||[]).forEach(i=>{
+   const status=String(i.item_status||'').toLowerCase();
+   if(status==='planned')return;
+   const q=Number(i.quantity||1);
+   const label=status==='not_needed'?'Ikke relevant':'Udført';
+   rows.push({name:i.description||'Servicepunkt',qty:q,status:label,note:i.work_note||''});
+ });
+ return rows;
+}
+function invoiceMaterialRows(o){
+ const rows=[];
+ (o.service_order_materials||[]).forEach(m=>{
+   const q=Number(m.quantity||0),p=Number(m.unit_price_ex_vat||0);
+   if(!m.description||q<=0)return;
+   rows.push({name:m.description||'Vare',qty:q,unit:p,amount:q*p});
+ });
+ const laborHours=Number(o.labor_hours||0), laborRate=Number(o.labor_rate||0);
+ const labor=laborHours*laborRate;
+ if(labor>0)rows.push({name:'Arbejdsløn'+(laborHours?' · '+laborHours+' timer':''),qty:1,unit:labor,amount:labor});
+ const diag=Number(o.diagnosis_ex_vat||0);
+ if(diag>0)rows.push({name:'Diagnose / fejlsøgning',qty:1,unit:diag,amount:diag});
+ return rows;
+}
+function invoiceHtml(o,b,printMode=false){
+ const workRows=invoiceWorkRows(o), materialRows=invoiceMaterialRows(o), customer=profile.full_name||user?.email||'Kunde';
+ const customerPhone=String(profile.phone||'').trim();
+ const customerEmail=String(profile.email||user?.email||'').trim();
+ const customerAddress=[profile.address,[profile.postal_code,profile.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+ const boat=boatLabel(b)||'Fartøj ikke registreret';
+ const engine=selectedOrPrimaryEngine(o,b);
+
+ const workHtml=workRows.length
+   ? `<div class="invoice-section-title">Udført arbejde / servicepunkter</div><div class="invoice-work-list">${
+       workRows.map(r=>`<div class="invoice-work-row"><div><b>${esc(r.name)}</b>${r.note?`<small>${esc(r.note)}</small>`:''}</div><div>${esc(r.qty)}</div><div>${esc(r.status)}</div></div>`).join('')
+     }</div>`
+   : '<div class="invoice-section-title">Udført arbejde / servicepunkter</div><div style="padding:12px" class="muted">Ingen servicepunkter er registreret.</div>';
+
+ const materialHtml=materialRows.length
+   ? `<div class="invoice-section-title">Varer / forbrug og øvrige beløb</div><div class="invoice-lines"><div class="invoice-line head"><div>Beskrivelse</div><div class="num">Antal</div><div class="num">Beløb ekskl.</div></div>${
+       materialRows.map(r=>`<div class="invoice-line"><div>${esc(r.name)}${r.name.startsWith('Arbejdsløn')||r.name.startsWith('Diagnose')?'':`<small style="display:block;color:#68768a">${money(r.unit)} pr. stk.</small>`}</div><div class="num">${esc(r.qty)}</div><div class="num"><b>${money(r.amount)}</b></div></div>`).join('')
+     }</div>`
+   : '<div class="invoice-section-title">Varer / forbrug og øvrige beløb</div><div style="padding:12px" class="muted">Ingen varer eller øvrige beløb er registreret.</div>';
+
+ const meta=`<div><small>Kunde</small><b>${esc(customer)}</b><small style="margin-top:6px">Telefon: <b style="color:#14212b">${esc(customerPhone||'Ikke oplyst')}</b><br>E-mail: <b style="color:#14212b">${esc(customerEmail||'Ikke oplyst')}</b><br>Adresse: <b style="color:#14212b">${esc(customerAddress||'Ikke oplyst')}</b></small></div><div><small>Fartøj</small><b>${esc(boat)}</b></div>${engine?`<div><small>Motor</small><b>${esc(engineLabel(engine))}</b></div>`:''}<div><small>Dato</small><b>${esc(invoiceDate(o))}</b></div><div><small>Ordre</small><b>${esc(String(o.id||'').slice(0,8))}</b></div>`;
+ const summary=`<div class="invoice-sumrow"><span>Ekskl. moms</span><b>${money(o.total_ex_vat)}</b></div><div class="invoice-sumrow"><span>Moms</span><b>${money(o.vat_amount)}</b></div><div class="invoice-sumrow total"><span>At betale</span><b>${money(o.total_incl_vat)}</b></div>`;
+ const paid=!!o.paid_at;
+ const bank=paid
+   ? '<div class="invoice-note" style="margin-top:14px"><b>✓ Betalt</b> – der skal ikke overføres igen.</div>'
+   : MB_V62_PAYMENT.reg&&MB_V62_PAYMENT.account
+     ? `<div class="invoice-note" style="margin-top:14px"><b>Bankoverførsel</b><br>Reg.nr.: <b>${esc(MB_V62_PAYMENT.reg)}</b><br>Kontonr.: <b>${esc(MB_V62_PAYMENT.account)}</b><br>Skriv ordre <b>${esc(String(o.id||'').slice(0,8))}</b> som reference.</div>`
+     : '<div class="invoice-note" style="margin-top:14px">Bankoplysninger fremgår først, når MB BOATS har godkendt dem. Kontakt MB BOATS vedrørende betaling.</div>';
+
+ if(printMode){
+   const logoUrl=new URL('./kunde-icon-192.png',location.href).href;
+   return `<section><div style="display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:2px solid #08284a"><img src="${esc(logoUrl)}" alt="MB BOATS logo" style="width:92px;height:92px;object-fit:contain"><div><h1 style="margin:0;color:#08284a">MB BOATS</h1><div style="font-size:13px;color:#42566d;line-height:1.55"><b>M.B. BOATS &amp; SAT-COM ApS</b><br>CVR 14839291<br>Tlf. (+45) 74 57 14 86<br>Hejsagervej 34 · 6100 Haderslev</div></div></div><h2 style="margin-top:20px">Faktura</h2><div><b>${esc(invoiceRef(o))}</b> · ${esc(invoiceDate(o))}</div><div class="invoice-meta">${meta}</div>${workHtml}${materialHtml}<div class="invoice-summary">${summary}</div>${bank}<p style="color:#68768a;font-size:12px">Endelig fakturering og bogføring håndteres særskilt af MB BOATS.</p></section>`;
+ }
+ return {meta,lines:workHtml+materialHtml,summary,bank};
+}
+function renderInvoice(o,b){
+ const card=$('invoiceCard');if(!card)return;
+ const hasAmount=o.total_incl_vat!==null && o.total_incl_vat!==undefined && o.total_incl_vat!=='';
+ const status=String(o.status||'').toLowerCase();
+ const invoiceAllowed=hasAmount && status!=='cancelled';
+ const isFinal=status==='completed' || !!o.completed_at;
+ card.style.display=invoiceAllowed?'block':'none';if(!invoiceAllowed)return;
+ if($('invoiceTitle'))$('invoiceTitle').textContent=isFinal?'🧾 Faktura':'🧾 Prisoversigt / faktura';
+ if($('invoiceSubtitle'))$('invoiceSubtitle').textContent=isFinal?'Detaljer for den afsluttede service':'Detaljer for den registrerede pris på servicesagen';
+ const p=invoiceHtml(o,b,false);$('invoiceNo').textContent=(isFinal?'Faktura ':'Ordre ')+invoiceRef(o);$('invoiceMeta').innerHTML=p.meta;$('invoiceLines').innerHTML=p.lines;$('invoiceSummary').innerHTML=p.summary;$('invoicePayment').innerHTML=p.bank;
+ $('printInvoice').onclick=()=>printInvoice(o,b);$('invoiceBack').onclick=()=>document.getElementById('caseView')?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function printInvoice(o,b){
+ const w=window.open('','_blank');if(!w){alert('Browseren blokerede fakturavinduet. Tillad pop op-vinduer og prøv igen.');return}
+ const body=invoiceHtml(o,b,true);w.document.write(`<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Faktura ${esc(invoiceRef(o))}</title><style>body{font-family:system-ui,-apple-system,sans-serif;color:#14212b;max-width:820px;margin:30px auto;padding:0 18px}.invoice-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.invoice-meta>div{border:1px solid #dce5ed;border-radius:8px;padding:9px}.invoice-meta small{display:block;color:#68768a}.invoice-section-title{font-weight:900;color:#08284a;font-size:16px;margin:18px 0 8px}.invoice-work-list{border:1px solid #dce5ed;border-radius:10px;overflow:hidden}.invoice-work-row{display:grid;grid-template-columns:minmax(0,1fr) 70px 105px;gap:8px;padding:10px;border-top:1px solid #edf1f5;align-items:center}.invoice-work-row:first-child{border-top:0}.invoice-work-row small{display:block;color:#68768a;margin-top:2px}.invoice-work-row>div:nth-child(2),.invoice-work-row>div:nth-child(3){text-align:right}.invoice-lines{border:1px solid #dce5ed;border-radius:10px;overflow:hidden}.invoice-line{display:grid;grid-template-columns:minmax(0,1fr) 80px 130px;gap:8px;padding:10px;border-top:1px solid #edf1f5}.invoice-line:first-child{border-top:0}.invoice-line.head{background:#eef5fb;font-weight:800}.num{text-align:right}.invoice-summary{margin-top:14px;border-top:2px solid #08284a;padding-top:8px}.invoice-sumrow{display:flex;justify-content:space-between;padding:5px 0}.invoice-sumrow.total{font-size:20px;font-weight:900;color:#08284a}@media print{body{margin:0;max-width:none}}</style></head><body>${body}<script>setTimeout(()=>window.print(),300)<\/script>
+</body></html>`);w.document.close();
+}
+
+function photoPathsFromMessages(orderId,ms=messages){
+ const paths=[];
+ ms.filter(m=>same(m.order_id,orderId)).forEach(m=>String(m.body||'').split('\n').forEach(line=>{if(line.startsWith('Foto: ')){const p=line.slice(6).trim();if(p)paths.push(p)}}));
+ return [...new Set(paths)];
+}
+let casePhotoObjectUrls=[];
+async function renderCasePhotos(orderId,ms=messages){
+ const box=$('casePhotos'),msg=$('casePhotosMsg');if(!box||!msg)return;
+ casePhotoObjectUrls.forEach(u=>globalThis.URL.revokeObjectURL(u));casePhotoObjectUrls=[];box.innerHTML='';
+ const paths=photoPathsFromMessages(orderId,ms);
+ if(!paths.length){msg.textContent='Der er ingen fotos på denne sag endnu.';return}
+ msg.textContent='Henter billeder...';let shown=0;
+ for(let i=0;i<paths.length;i++){
+  try{
+   const r=await fetch(`${URL}/storage/v1/object/authenticated/service-photos/${paths[i]}`,{headers:{apikey:KEY,Authorization:`Bearer ${session.access_token}`}});
+   if(!r.ok)throw new Error('HTTP '+r.status);
+   const blob=await r.blob(),u=globalThis.URL.createObjectURL(blob);casePhotoObjectUrls.push(u);
+   const item=document.createElement('div');item.className='case-photo';const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';const img=document.createElement('img');img.src=u;img.alt=`Foto ${i+1} på servicesagen`;const cap=document.createElement('small');cap.textContent=`Foto ${i+1} · tryk for stor`;a.append(img);item.append(a,cap);box.appendChild(item);shown++;
+  }catch(e){/* Et enkelt defekt foto må ikke blokere resten */}
+ }
+ msg.textContent=shown?`${shown} billede${shown===1?'':'r'} på sagen`:'Billederne kunne ikke hentes. Tryk Opdater og prøv igen.';
+}
+
+
+async function openEditFromOverview(id){
+  await openCase(id);
+  requestAnimationFrame(()=>openEditBooking());
+}
+async function cancelOrderFromOverview(id){
+  const o=orders.find(x=>same(x.id,id));if(!o)return;
+  if(!['requested','confirmed'].includes(String(o.status||'').toLowerCase())){
+    alert('Sagen kan ikke fjernes, fordi værkstedet allerede er begyndt at behandle den.');
+    return;
+  }
+  const ok=confirm('Vil du fjerne denne bestilling fra dine aktuelle sager? Den bliver markeret som annulleret, så historikken ikke forsvinder helt.');
+  if(!ok)return;
+  try{
+    const d=await rest('rpc/customer_update_service_order',{method:'POST',body:JSON.stringify({
+      p_order_id:o.id,p_action:'cancel',p_service_type:null,p_preferred_date:null,p_preferred_time:null,p_customer_note:null,p_engine_id:null
+    })});
+    if(same(selectedOrderId,o.id))selectedOrderId=null;
+    $('caseView').style.display='none';
+    $('editBookingCard').style.display='none';
+    await load();
+    $('activeCases').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){alert('Kunne ikke fjerne bestillingen: '+(e?.message||e))}
+}
+
+async function openCase(id){
+ selectedOrderId=id;
+ markOrderNotificationsRead(id).catch(()=>{});
+ const casesBox=$('cases');
+ if(casesBox?.parentElement)casesBox.parentElement.style.display='none';
+ if($('profileCard'))$('profileCard').style.display='none';
+ if($('boatCard'))$('boatCard').style.display='none';
+ if($('historyCard'))$('historyCard').style.display='none';
+ if($('notificationsCard'))$('notificationsCard').style.display='none';
+ if($('newServiceCard'))$('newServiceCard').style.display='none';
+ if($('editBookingCard'))$('editBookingCard').style.display='none';
+ const view=$('caseView');
+ view.style.display='block';
+ renderCase();
+ requestAnimationFrame(()=>view.scrollIntoView({behavior:'smooth',block:'start'}));
+}
+window.openInvoice=function(id){
+ selectedOrderId=id;
+ const casesBox=$('cases');
+ if(casesBox?.parentElement)casesBox.parentElement.style.display='none';
+ if($('historyCard'))$('historyCard').style.display='none';
+ if($('notificationsCard'))$('notificationsCard').style.display='none';
+ $('caseView').style.display='block';
+ renderCase();
+ requestAnimationFrame(()=>{
+   const card=$('invoiceCard');
+   if(card){
+     card.style.display='block';
+     card.scrollIntoView({behavior:'smooth',block:'start'});
+   }
+ });
+};
+$('back').onclick=()=>{$('caseView').style.display='none';$('editBookingCard').style.display='none';$('cases').parentElement.style.display='block'};
+
+function unreadCustomerNotifications(){
+ return (notifications||[]).filter(n=>String(n.status||'').toLowerCase()!=='read' && !n.read_at);
+}
+function isManualCustomerNotification(n){
+ const type=String(n?.type||'').toLowerCase();
+ return ['general','service_reminder','marketing_offer'].includes(type);
+}
+function isAutomaticServiceMessageText(text){
+ const s=String(text||'').trim().toLowerCase();
+ return s==='service gemt/opdateret af værkstedet.'
+   || s.startsWith('service gemt/opdateret af værkstedet')
+   || s.startsWith('din båd er klar')
+   || s.startsWith('båd er klar til afhentning')
+   || s.startsWith('båden er klar til afhentning')
+   || s.startsWith('service afsluttet.')
+   || s.startsWith('båden er afhentet og betalingen er registreret.');
+}
+
+
+let mbPushRegistration=null,mbPushSyncedForUser='',mbPushBusy=false;
+
+function mbPushSupported(){
+  return window.isSecureContext &&
+         'serviceWorker' in navigator &&
+         'PushManager' in window &&
+         'Notification' in window;
+}
+
+function mbUrlBase64ToUint8Array(base64String){
+  const padding='='.repeat((4-base64String.length%4)%4);
+  const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');
+  const rawData=atob(base64);
+  return Uint8Array.from([...rawData].map(ch=>ch.charCodeAt(0)));
+}
+
+function mbPushSetUI(state,detail=''){
+  const btn=$('pushToggle'),status=$('pushStatus');
+  if(!btn||!status)return;
+
+  btn.disabled=mbPushBusy;
+
+  if(state==='on'){
+    btn.style.display='inline-block';
+    btn.textContent='✅ Telefonbeskeder er slået til';
+    status.textContent=detail||'Du får push-beskeder fra MB BOATS, også når kundeappen er lukket.';
+    return;
+  }
+  if(state==='unsupported'){
+    btn.style.display='inline-block';
+    btn.textContent='⚠️ Telefonbeskeder understøttes ikke';
+    status.textContent=detail||'Åbn kundeappen i Chrome på Android og brug en sikker https-forbindelse.';
+    return;
+  }
+  if(state==='blocked'){
+    btn.style.display='inline-block';
+    btn.textContent='🔔 Åbn notifikationsindstillinger';
+    status.textContent=detail||'Chrome har blokeret notifikationer for kunde.prøvesiden.dk. Tryk her for vejledning og tillad notifikationer i Chrome.';
+    return;
+  }
+  if(state==='error'){
+    btn.style.display='inline-block';
+    btn.textContent='🔄 Prøv telefonbeskeder igen';
+    status.textContent=detail||'Push kunne ikke oprettes. Tryk og prøv igen.';
+    return;
+  }
+
+  btn.style.display='inline-block';
+  btn.textContent='🔔 Slå telefonbeskeder til';
+  status.textContent=detail||'Tryk her én gang for at få beskeder fra MB BOATS, også når appen er lukket.';
+}
+
+async function mbNotificationPermission(){
+  // Notification.permission er kilden til sandhed i Chrome.
+  // Permissions API bruges kun som ekstra kontrol og må ikke alene blokere knappen.
+  let p=Notification.permission||'default';
+  try{
+    if(navigator.permissions?.query){
+      const q=await navigator.permissions.query({name:'notifications'});
+      if(q?.state==='granted')p='granted';
+      else if(q?.state==='denied')p='denied';
+    }
+  }catch{}
+  return p;
+}
+
+async function mbWaitForActiveWorker(reg,timeoutMs=10000){
+  if(reg?.active)return reg;
+  const worker=reg?.installing||reg?.waiting;
+  if(!worker)return reg;
+  await new Promise(resolve=>{
+    let done=false;
+    const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve()};
+    const timer=setTimeout(finish,timeoutMs);
+    worker.addEventListener('statechange',()=>{
+      if(worker.state==='activated'||worker.state==='redundant')finish();
+    });
+  });
+  return reg;
+}
+
+async function mbGetPushRegistration(forceUpdate=false){
+  if(!mbPushSupported())throw new Error('Push-notifikationer understøttes ikke i denne browser.');
+  if(location.hostname!=='kunde.xn--prvesiden-m8a.dk'){
+    throw new Error('Denne app er åbnet fra den gamle adresse. Åbn kunde.prøvesiden.dk og installer kundeappen derfra.');
+  }
+
+  const expectedScope=location.origin+'/';
+  let reg=null;
+
+  try{
+    const regs=await navigator.serviceWorker.getRegistrations();
+    reg=regs.find(r=>r.scope===expectedScope)||null;
+  }catch{}
+
+  if(!reg){
+    reg=await navigator.serviceWorker.register('/mb-push-sw.js',{scope:'/',updateViaCache:'none'});
+  }
+
+  if(forceUpdate){
+    try{await reg.update()}catch{}
+  }
+
+  await mbWaitForActiveWorker(reg);
+
+  if(!reg.active){
+    try{
+      const ready=await Promise.race([
+        navigator.serviceWorker.ready,
+        new Promise((_,reject)=>setTimeout(()=>reject(new Error('Service worker blev ikke klar i tide.')),10000))
+      ]);
+      if(ready?.scope===expectedScope)reg=ready;
+    }catch{}
+  }
+
+  if(!reg?.active)throw new Error('Service worker blev ikke aktiv. Luk appen helt, åbn den igen og prøv én gang til.');
+
+  mbPushRegistration=reg;
+  return reg;
+}
+
+async function mbSavePushSubscription(sub){
+  if(!user||!sub)throw new Error('Du skal være logget ind som kunde.');
+  const j=sub.toJSON();
+  if(!j?.endpoint||!j?.keys?.p256dh||!j?.keys?.auth){
+    throw new Error('Telefonens push-abonnement mangler sikkerhedsnøgler.');
+  }
+
+  const result=await rest('rpc/customer_save_push_subscription',{
+    method:'POST',
+    body:JSON.stringify({
+      p_endpoint:j.endpoint,
+      p_p256dh:j.keys.p256dh,
+      p_auth:j.keys.auth,
+      p_user_agent:navigator.userAgent||null
+    })
+  });
+
+  mbPushSyncedForUser=String(user.id||'');
+  return result;
+}
+
+async function mbCurrentPushSubscription(){
+  const reg=await mbGetPushRegistration(false);
+  return await reg.pushManager.getSubscription();
+}
+
+async function mbEnsurePushSubscription(askPermission=false){
+  if(mbPushBusy)return false;
+  mbPushBusy=true;
+
+  try{
+    if(!mbPushSupported()){
+      mbPushSetUI('unsupported');
+      return false;
+    }
+    if(!user){
+      mbPushSetUI('error','Log ind igen, før telefonbeskeder kan aktiveres.');
+      return false;
+    }
+
+    let permission=await mbNotificationPermission();
+
+    if(permission==='default'&&askPermission){
+      permission=await Notification.requestPermission();
+      // Giv Chrome et øjeblik til at opdatere tilladelsen på Samsung.
+      await new Promise(r=>setTimeout(r,350));
+      permission=await mbNotificationPermission();
+    }
+
+    if(permission==='denied'){
+      mbPushSetUI('blocked',
+        'Notifikationer er blokeret for kunde.prøvesiden.dk i Chrome. Tryk her efter du har ændret tilladelsen til Tillad.');
+      return false;
+    }
+
+    if(permission!=='granted'){
+      mbPushSetUI('off');
+      return false;
+    }
+
+    const reg=await mbGetPushRegistration(true);
+
+    if(!reg?.active && !reg?.waiting && !reg?.installing){
+      throw new Error('Service worker blev ikke startet. Genindlæs siden og prøv igen.');
+    }
+
+    let sub=await reg.pushManager.getSubscription();
+
+    if(!sub){
+      let key;
+      try{
+        key=mbUrlBase64ToUint8Array(VAPID_PUBLIC);
+      }catch{
+        throw new Error('Push-nøglen i kundeappen er ugyldig.');
+      }
+      if(key.byteLength!==65){
+        throw new Error('Push-nøglen har forkert længde.');
+      }
+
+      try{
+        sub=await reg.pushManager.subscribe({
+          userVisibleOnly:true,
+          applicationServerKey:key
+        });
+      }catch(e){
+        const name=e?.name||'';
+        const msg=e?.message||String(e);
+        if(name==='NotAllowedError'){
+          throw new Error('Chrome afviste notifikationstilladelsen. Tillad notifikationer for kunde.prøvesiden.dk og prøv igen.');
+        }
+        if(name==='AbortError'){
+          throw new Error('Chrome kunne ikke oprette push-abonnementet. Luk Chrome helt, åbn kundeappen igen og tryk Prøv igen.');
+        }
+        throw new Error('Push-abonnement fejlede: '+msg);
+      }
+    }
+
+    await mbSavePushSubscription(sub);
+    mbPushSetUI('on');
+    return true;
+
+  }catch(e){
+    console.error('MB push fejl',e);
+    mbPushSetUI('error',e?.message||String(e));
+    return false;
+  }finally{
+    mbPushBusy=false;
+    const btn=$('pushToggle');
+    if(btn)btn.disabled=false;
+  }
+}
+
+async function mbRefreshPushState(){
+  if(!mbPushSupported()){
+    mbPushSetUI('unsupported');
+    return;
+  }
+
+  const permission=await mbNotificationPermission();
+
+  if(permission==='denied'){
+    mbPushSetUI('blocked');
+    return;
+  }
+
+  if(permission!=='granted'){
+    mbPushSetUI('off');
+    return;
+  }
+
+  try{
+    const reg=await mbGetPushRegistration(false);
+    const sub=await reg.pushManager.getSubscription();
+
+    if(!sub){
+      // Chrome kan i enkelte tilfælde miste den lokale PushSubscription efter genstart.
+      // Når tilladelsen allerede er givet, genskaber vi abonnementet automatisk uden nyt tilladelses-popup.
+      mbPushSetUI('off','Telefonbeskeder klargøres igen …');
+      await mbEnsurePushSubscription(false);
+      return;
+    }
+
+    // Hvis telefonen allerede har et abonnement, sørg for at Supabase også har det.
+    await mbSavePushSubscription(sub);
+    mbPushSetUI('on');
+  }catch(e){
+    mbPushSetUI('error',e?.message||String(e));
+  }
+}
+
+async function mbDisablePushBeforeLogout(){
+  if(!mbPushSupported()||!user)return;
+  try{
+    const reg=await navigator.serviceWorker.getRegistration('./');
+    const sub=await reg?.pushManager?.getSubscription();
+    if(sub){
+      try{
+        await rest('rpc/customer_remove_push_subscription',{
+          method:'POST',
+          body:JSON.stringify({p_endpoint:sub.endpoint})
+        });
+      }catch(e){console.warn('Push-abonnement kunne ikke fjernes fra serveren',e)}
+      try{await sub.unsubscribe()}catch{}
+    }
+  }catch(e){console.warn('Push logout cleanup',e)}
+  mbPushSyncedForUser='';
+}
+
+// V64: Kun serverbekræftede beskedtal må styre telefonens appikon.
+// Samsung kan bevare ikontallet, selv efter at webappen har kaldt clearAppBadge(),
+// hvis de allerede viste push-notifikationer stadig ligger i notifikationspanelet.
+let mbNotificationStatusKnown=false;
+async function mbClearDeliveredReadPushNotifications(){
+ if(!user || !mbNotificationStatusKnown || !('serviceWorker' in navigator))return;
+ try{
+   const reg=await navigator.serviceWorker.getRegistration('/');
+   if(!reg || typeof reg.getNotifications!=='function')return;
+   // Ryd kun MB BOATS' egen push-serviceworker, ikke andre notifikationer.
+   const script=reg.active?.scriptURL || reg.waiting?.scriptURL || '';
+   if(!script || new URL(script,location.href).pathname!=='/mb-push-sw.js')return;
+   const displayed=await reg.getNotifications();
+   for(const note of displayed){try{note.close()}catch(e){console.warn('En gammel pushbesked kunne ikke lukkes',e)}}
+ }catch(e){console.warn('Gamle pushbeskeder kunne ikke ryddes',e)}
+}
+async function syncCustomerAppBadge(count){
+ // Ved netværksfejl kender vi ikke beskedstatus og må ikke nulstille noget.
+ if(!user || !mbNotificationStatusKnown)return;
+ count=Math.max(0,Number(count)||0);
+ try{
+   if(count===0){
+     if('clearAppBadge' in navigator)await navigator.clearAppBadge();
+     else if('setAppBadge' in navigator)await navigator.setAppBadge(0);
+     await mbClearDeliveredReadPushNotifications();
+   }else if('setAppBadge' in navigator){
+     await navigator.setAppBadge(count);
+   }
+ }catch(e){console.warn('App-ikon badge kunne ikke opdateres',e)}
+}
+function updateMessageIndicators(){
+ const unread=unreadCustomerNotifications();
+ const count=unread.length;
+ const badge=$('messageBadge');
+ if(badge){
+   badge.textContent=count>99?'99+':String(count);
+   badge.style.display=count?'inline-block':'none';
+ }
+ const banner=$('newMessageBanner');
+ if(banner){
+   // Hold altid beskedfeltet lige under velkomstkortet.
+   const app=$('app');
+   const welcomeCard=app?.querySelector('.card');
+   if(welcomeCard && welcomeCard.nextElementSibling!==banner){
+     welcomeCard.insertAdjacentElement('afterend',banner);
+   }
+
+   const sorted=(notifications||[]).slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+   const manualUnread=unread.filter(isManualCustomerNotification).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+   const manualAll=sorted.filter(isManualCustomerNotification);
+   const newestUnread=manualUnread[0]||unread.slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0))[0];
+   // Rigtige beskeder/påmindelser fra MB BOATS skal altid prioriteres over automatiske service-statusser.
+   const newest=newestUnread||manualAll[0]||sorted[0];
+   const isUnread=!!(newest && unread.some(n=>same(n.id,newest.id)));
+   const ageMs=newest?.created_at ? Date.now()-new Date(newest.created_at).getTime() : Infinity;
+   const showRecent=ageMs <= 7*24*60*60*1000;
+
+   if(newest && (isUnread || showRecent)){
+     if($('newMessageLabel'))$('newMessageLabel').textContent=isUnread?'NY BESKED':'SENESTE BESKED';
+     $('newMessageTitle').textContent=newest.title||'Besked fra MB BOATS';
+     $('newMessageBody').textContent=newest.message||newest.body||'Du har fået en besked.';
+     $('newMessageTime').textContent=newest.created_at?new Date(newest.created_at).toLocaleString('da-DK'):'';
+     banner.dataset.notificationId=newest.id||'';
+     banner.dataset.orderId=newest.service_order_id||'';
+     const openBtn=$('openNewMessage');
+     if(openBtn)openBtn.textContent=newest.service_order_id?'💬 Åbn samtalen':'🔔 Åbn beskeder';
+     banner.style.display='block';
+   }else{
+     banner.dataset.notificationId='';
+     banner.dataset.orderId='';
+     banner.style.display='none';
+   }
+ }
+ syncCustomerAppBadge(count);
+}
+window.addEventListener('focus',()=>{try{updateMessageIndicators()}catch{}});
+window.addEventListener('pageshow',()=>{try{updateMessageIndicators()}catch{}});
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){try{updateMessageIndicators()}catch{}}
+});
+window.addEventListener('focus',()=>{mbRefreshPushState().catch(()=>{})});
+window.addEventListener('pageshow',()=>{setTimeout(()=>mbRefreshPushState().catch(()=>{}),500)});
+async function markNotificationIdsRead(ids){
+ ids=(ids||[]).filter(Boolean);
+ if(!ids.length){updateMessageIndicators();return}
+ try{
+   await rest('rpc/customer_mark_notifications_read',{
+     method:'POST',
+     body:JSON.stringify({p_ids:ids})
+   });
+   const now=new Date().toISOString();
+   notifications=(notifications||[]).map(n=>ids.some(id=>same(id,n.id))?{...n,status:'read',read_at:n.read_at||now}:n);
+ }catch(e){
+   console.warn('Kunne ikke markere beskeder som læst',e);
+ }
+ updateMessageIndicators();
+}
+async function markCurrentNotificationsRead(){
+ return markNotificationIdsRead(unreadCustomerNotifications().map(n=>n.id));
+}
+async function markOrderNotificationsRead(orderId){
+ const ids=unreadCustomerNotifications()
+   .filter(n=>same(n.service_order_id,orderId))
+   .map(n=>n.id);
+ return markNotificationIdsRead(ids);
+}
+async function load(){
+ [profile,boats,orders]=await Promise.all([
+  rest('customer_profiles?id=eq.'+encodeURIComponent(user.id)+'&select=*').then(x=>x?.[0]||{}),
+  rest('boats?customer_id=eq.'+encodeURIComponent(user.id)+'&is_active=eq.true&select=*&order=created_at.asc'),
+  rest('service_orders?customer_id=eq.'+encodeURIComponent(user.id)+'&select=*,service_order_items(*),service_order_materials(*)&order=requested_at.desc')
+ ]);
+ try{engines=await rest('boat_engines?customer_id=eq.'+encodeURIComponent(user.id)+'&select=*&order=created_at.asc')}catch(e){console.warn('Motoroplysninger kunne ikke hentes',e);engines=[]}
+ try{messages=await rest('service_messages?customer_id=eq.'+encodeURIComponent(user.id)+'&select=*&order=created_at.asc')}catch(e){console.warn('Servicebeskeder kunne ikke hentes',e);messages=[]}
+ mbNotificationStatusKnown=false;
+ try{notifications=await rest('customer_notifications?customer_id=eq.'+encodeURIComponent(user.id)+'&select=*&order=created_at.desc&limit=50');mbNotificationStatusKnown=true}catch(e){console.warn('Notifikationer kunne ikke hentes',e);notifications=[]}
+ try{consents=(await rest('profiles?id=eq.'+encodeURIComponent(user.id)+'&select=service_consent,marketing_consent'))?.[0]||{service_consent:false,marketing_consent:false}}catch(e){console.warn('Beskedindstillinger kunne ikke hentes',e);consents={service_consent:false,marketing_consent:false}}
+ try{
+   const pm=await rest('customer_messages?customer_id=eq.'+encodeURIComponent(user.id)+'&select=id,body,status,created_at&order=created_at.desc');
+   privacyRequests=(pm||[]).filter(x=>String(x.body||'').startsWith('[PRIVATLIV:')).map(x=>{
+     const m=String(x.body||'').match(/^\[PRIVATLIV:([^\]]+)\]\s*([\s\S]*)$/);
+     return {id:x.id,request_type:m?.[1]||'access',message:(m?.[2]||'').trim()||null,status:x.status==='closed'?'completed':(x.status==='read'?'in_progress':'received'),created_at:x.created_at};
+   });
+ }catch(e){console.warn('Privatlivsanmodninger kunne ikke hentes',e);privacyRequests=[]}
+ $('who').textContent=profile.full_name||user.email;
+ $('privacyBanner').style.display=profile.privacy_policy_version===PRIVACY_VERSION?'none':'block';
+ renderPrivacyRequests();
+ const oldBoatSel=$('boatSel').value;
+ $('boatSel').innerHTML=boats.map(b=>`<option value="${b.id}">${esc(boatLabel(b))}</option>`).join('');
+ if(oldBoatSel&&boats.some(b=>same(b.id,oldBoatSel)))$('boatSel').value=oldBoatSel;
+ if($('engineBoatSel'))$('engineBoatSel').innerHTML='<option value="__none__">Ingen båd – løs motor</option>'+boats.map(b=>`<option value="${b.id}">${esc(boatLabel(b))}</option>`).join('');
+ refreshEngineSelect();
+ $('pfName').value=profile.full_name||'';$('pfAddress').value=profile.address||'';$('pfPostal').value=profile.postal_code||'';$('pfCity').value=profile.city||'';$('pfPhone').value=profile.phone||'';$('pfEmail').value=user?.email||session?.user?.email||profile.email||'Login-e-mail kunne ikke hentes';
+ if($('serviceConsent'))$('serviceConsent').checked=consents.service_consent===true;
+ if($('marketingConsent'))$('marketingConsent').checked=consents.marketing_consent===true;
+ renderBoatManager();
+ const staffMessages=messages
+   .filter(m=>m.sender_role==='staff' && orders.find(o=>same(o.id,m.order_id))?.status!=='cancelled')
+   .slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+
+ // Beskeder & status skal være et overblik: vis kun den seneste værkstedsbesked pr. sag.
+ const seenMessageOrders=new Set();
+ const latestStaffMessages=staffMessages.filter(m=>{
+   const key=String(m.order_id||'');
+   if(!key||seenMessageOrders.has(key))return false;
+   seenMessageOrders.add(key);
+   return true;
+ });
+
+ const latestManualStaffMessage=staffMessages.find(m=>{
+   const clean=String(m.body||'').split('\n').filter(line=>!line.startsWith('Foto: ')).join('\n').trim();
+   return clean && !isAutomaticServiceMessageText(clean);
+ });
+ const messageRows=latestStaffMessages.map(m=>{
+   const o=orders.find(x=>same(x.id,m.order_id));
+   const b=boats.find(x=>same(x.id,o?.boat_id));
+   const clean=String(m.body||'').split('\n').filter(line=>!line.startsWith('Foto: ')).join('\n').trim();
+   if(!clean)return null;
+   const automatic=isAutomaticServiceMessageText(clean);
+   const hasLaterNeutralStatus=automatic?false:staffMessages.some(x=>{
+     if(!same(x.order_id,m.order_id))return false;
+     if(new Date(x.created_at||0)<=new Date(m.created_at||0))return false;
+     const txt=String(x.body||'').split('\n').filter(line=>!line.startsWith('Foto: ')).join('\n').trim();
+     return isAutomaticServiceMessageText(txt);
+   });
+   const highlight=!automatic && latestManualStaffMessage && same(m.id,latestManualStaffMessage.id) && !hasLaterNeutralStatus;
+   const linkedNotice=(notifications||[]).find(n=>String(n.source_message_id||'')===String(m.id))
+     || (notifications||[]).find(n=>same(n.service_order_id,m.order_id) && String(n.body||n.message||'').trim()===clean);
+   const isUnread=!!linkedNotice && String(linkedNotice.status||'').toLowerCase()!=='read' && !linkedNotice.read_at;
+   const isRead=!!linkedNotice && !isUnread;
+   const hasInvoice=o?.total_incl_vat!=null && String(o?.status||'').toLowerCase()==='completed';
+   const cardStyle=isUnread
+     ?'width:100%;text-align:left;border:3px solid #1687e0;background:#dff1ff;color:#14212b;padding:14px;border-radius:14px;cursor:pointer;margin:0;box-shadow:0 5px 16px rgba(20,119,212,.18)'
+     :isRead
+       ?'width:100%;text-align:left;border:2px solid #72c58b;background:#e8f7ed;color:#14212b;padding:13px;border-radius:14px;cursor:pointer;margin:0;box-shadow:0 3px 12px rgba(25,135,84,.10)'
+       :highlight
+         ?'width:100%;text-align:left;border:3px solid #1687e0;background:#dff1ff;color:#14212b;padding:14px;border-radius:14px;cursor:pointer;margin:0;box-shadow:0 5px 16px rgba(20,119,212,.18)'
+         :'width:100%;text-align:left;border:1px solid #e1e8ee;background:#f7f9fb;color:#14212b;padding:12px;border-radius:12px;cursor:pointer;margin:0';
+   return {
+     created_at:m.created_at,
+     priority:automatic?2:0,
+     html:`<div class="history-row" style="width:100%;text-align:left;border:0;margin-bottom:14px">
+       <button type="button" style="${cardStyle}" onclick="openCase('${esc(m.order_id)}')">
+         ${isUnread?'<div style="display:inline-block;background:#1477d4;color:#fff;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:900;margin-bottom:7px">NY BESKED</div>':isRead?'<div style="display:inline-block;background:#198754;color:#fff;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:900;margin-bottom:7px">LÆST</div>':highlight?'<div style="display:inline-block;background:#1477d4;color:#fff;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:900;margin-bottom:7px">NYESTE BESKED</div>':''}
+         <b style="display:block;color:#08284a">💬 MB BOATS · ${esc(o?.service_type||'Service')}</b>
+         <div style="margin-top:6px;color:#14212b">${esc(clean).replace(/\n/g,'<br>')}</div>
+         <div class="muted" style="margin-top:6px">${esc([b?.boat_name,b?.manufacturer,b?.model].filter(Boolean).join(' · '))}${m.created_at?' · '+new Date(m.created_at).toLocaleString('da-DK'):''}</div>
+         <div class="muted" style="margin-top:5px">Tryk for at åbne hele sagen og se alle beskeder.</div>
+       </button>
+       ${hasInvoice?`<button class="invoice-cta" type="button" data-invoice-order="${esc(m.order_id)}">🧾 Se faktura</button>`:''}
+     </div>`
+   };
+ }).filter(Boolean);
+
+ // Fjern kun egentlige dublet-notifikationer fra visningen.
+ const uniqueNotifications=[];
+ notifications.slice().sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).forEach(n=>{
+   const title=String(n.title||n.type||'');
+   const body=String(n.message||n.body||'');
+   const t=new Date(n.created_at||0).getTime();
+   const duplicate=uniqueNotifications.some(x=>{
+     const xt=new Date(x.created_at||0).getTime();
+     return String(x.title||x.type||'')===title && String(x.message||x.body||'')===body && Math.abs(xt-t)<=10*60*1000;
+   });
+   if(!duplicate)uniqueNotifications.push(n);
+ });
+
+ const serviceMessageIds=new Set((messages||[]).map(m=>String(m.id)));
+ const staffMessageBodies=new Set((messages||[])
+   .filter(m=>String(m.sender_role||'').toLowerCase()==='staff')
+   .map(m=>String(m.body||'').trim().replace(/\s+/g,' ').toLowerCase()));
+ const isChatNotificationCopy=n=>{
+   const title=String(n?.title||'').trim().toLowerCase();
+   const body=String(n?.message||n?.body||'').trim().replace(/\s+/g,' ').toLowerCase();
+   return title.startsWith('ny besked fra mb boats') && body && staffMessageBodies.has(body);
+ };
+ const noticeRows=uniqueNotifications.filter(n=>(!n.source_message_id||!serviceMessageIds.has(String(n.source_message_id)))&&!isChatNotificationCopy(n)).map(n=>{
+   const isUnread=String(n.status||'').toLowerCase()!=='read' && !n.read_at;
+   return {
+     created_at:n.created_at,
+     priority:isManualCustomerNotification(n)?0:2,
+     html:`<div class="notice" style="border:1px solid #e1e8ee;background:#f7f9fb">
+       <b>${esc(n.title||n.type||'Påmindelse')}</b>
+       <div>${esc(n.message||n.body||'')}</div>
+       <div class="muted">${n.created_at?new Date(n.created_at).toLocaleString('da-DK'):''}</div>
+     </div>`
+   };
+ });
+
+ // Rigtige beskeder fra MB BOATS står altid øverst.
+ // Automatiske service-statusser vises nedenunder. Inden for hver gruppe er nyeste først.
+ const timeline=[...messageRows,...noticeRows]
+   .sort((a,b)=>(a.priority??2)-(b.priority??2) || new Date(b.created_at||0)-new Date(a.created_at||0));
+ $('notifications').innerHTML=timeline.length?timeline.map(x=>x.html).join(''):'Ingen beskeder eller påmindelser endnu.';
+ updateMessageIndicators();
+ renderCases();
+ const active=orders.filter(o=>!['completed','cancelled'].includes(o.status));
+ $('activeCases').innerHTML=active.length?active.map(o=>{const b=boats.find(x=>same(x.id,o.boat_id));const boatText=[b?.boat_name,b?.manufacturer,b?.model].filter(Boolean).join(' · ');const when=o.requested_at?new Date(o.requested_at).toLocaleString('da-DK'):'';const canChange=['requested','confirmed'].includes(String(o.status||'').toLowerCase());return `<div class="active-case-card" data-active-order="${esc(o.id)}"><button class="active-case-main" type="button" data-active-open="${esc(o.id)}" aria-label="Åbn hele sagen: ${esc(o.service_type||'Service / reparation')}"><b>${esc(o.service_type||'Service / reparation')}</b><span>${esc(boatText||'Båd')}</span><span class="case-status">${esc(st(o.status))}${when?' · '+esc(when):''}</span><span class="case-hint">Tryk for at se hele ordren.</span></button><div class="active-case-actions"><button class="secondary" type="button" data-active-open="${esc(o.id)}">Åbn</button><button class="secondary" type="button" data-active-edit="${esc(o.id)}" ${canChange?'':'disabled'}>✏ Rediger</button><button class="remove-order-btn" type="button" data-active-cancel="${esc(o.id)}" ${canChange?'':'disabled'}>✕ Fjern</button></div></div>`}).join(''):'<div class="empty">Du har ingen åbne service- eller reparationssager.</div>';
+ const completed=orders.filter(o=>o.status==='completed');
+ const invoiceOrders=orders.filter(o=>o.status==='completed'&&o.total_incl_vat!=null);
+ $('invoiceOverviewList').innerHTML=invoiceOrders.slice(0,3).length?invoiceOrders.slice(0,3).map(o=>{const b=boats.find(x=>same(x.id,o.boat_id));return `<div class="invoice-quick-card"><b>${esc(o.service_type||'Service')}</b><div>${esc([b?.boat_name,b?.manufacturer,b?.model].filter(Boolean).join(' · '))}</div><div class="amount">${money(o.total_incl_vat)}</div><div class="meta">${o.pickup_date?new Date(o.pickup_date).toLocaleDateString('da-DK'):(o.requested_at?new Date(o.requested_at).toLocaleDateString('da-DK'):'')} · ${st(o.status)}</div><button class="invoice-cta" type="button" data-invoice-order="${o.id}">🧾 Åbn faktura</button></div>`}).join(''):'<div class="empty">Når en service er afsluttet med pris, vises fakturaen her.</div>';
+ $('historyList').innerHTML=completed.length?completed.map(o=>{const b=boats.find(x=>same(x.id,o.boat_id));const hasInvoice=o.status==='completed'&&o.total_incl_vat!=null;return `<div class="history-row" style="width:100%;text-align:left;border:0;margin-bottom:10px"><b>${esc(o.service_type||'Service')}</b><div>${esc([b?.boat_name,b?.manufacturer,b?.model].filter(Boolean).join(' · '))}</div><div class="muted">${o.pickup_date?new Date(o.pickup_date).toLocaleDateString('da-DK'):(o.requested_at?new Date(o.requested_at).toLocaleDateString('da-DK'):'')} · ${st(o.status)}</div>${hasInvoice?`<div style="font-weight:900;margin-top:6px">${money(o.total_incl_vat)} inkl. moms</div><button class="invoice-cta" type="button" data-invoice-order="${o.id}">🧾 Åbn faktura</button><div class="invoice-help">Fakturaen åbner direkte for denne afsluttede sag.</div>`:`<button class="secondary" type="button" style="margin-top:8px;width:100%" onclick="openCase('${o.id}')">Åbn sag</button>`}</div>`}).join(''):'<div class="empty">Der er ingen afsluttede servicesager endnu.</div>';
+ if(selectedOrderId)renderCase()
+ mbRefreshPushState().catch(e=>console.warn('Push-status kunne ikke læses',e));
+ if(window.mbV63LoadOffers) window.mbV63LoadOffers().catch(e=>console.warn('Tilbud kunne ikke hentes',e));
+}
+function signupData(){return {full_name:$('suName').value.trim(),address:$('suAddress').value.trim(),postal_code:$('suPostal').value.trim(),city:$('suCity').value.trim(),phone:$('suPhone').value.trim(),vessel_type:$('suVesselType')?.value||'boat',boat_name:$('suBoatName').value.trim(),manufacturer:$('suManufacturer').value.trim(),model:$('suModel').value.trim(),model_year:$('suYear').value.trim(),engine_brand:$('suEngineBrand').value.trim(),engine_model:$('suEngineModel').value.trim(),engine_power_hp:$('suEnginePower').value.trim(),engine_serial_number:$('suEngineSerial').value.trim(),engine_hours:$('suEngineHours').value.trim(),hull_number:$('suHull').value.trim()}}
+async function bootstrapRegistration(){
+ const d=user?.user_metadata?.mb_registration;
+ if(!d||localStorage.getItem('mb_reg_done_'+user.id))return;
+ try{
+  await rest('customer_profiles?on_conflict=id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:user.id,full_name:d.full_name||null,phone:d.phone||null,email:user.email||null,address:d.address||null,postal_code:d.postal_code||null,city:d.city||null,privacy_policy_version:PRIVACY_VERSION,privacy_acknowledged_at:new Date().toISOString()})});
+  const existing=await rest('boats?customer_id=eq.'+encodeURIComponent(user.id)+'&select=id&limit=1');
+  if(!existing?.length&&(d.model||d.boat_name||d.manufacturer)){
+   const n=v=>v===''||v==null?null:Number(String(v).replace(',','.'));
+   const created=await rest('boats',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({customer_id:user.id,vessel_type:d.vessel_type||'boat',boat_name:d.boat_name||null,manufacturer:d.manufacturer||null,model:d.model||d.boat_name||'Fartøj',model_year:n(d.model_year),hull_number:d.hull_number||null,is_active:true})});
+   const newBoat=created?.[0];
+   if(newBoat&&(d.engine_brand||d.engine_model||d.engine_serial_number||d.engine_power_hp||d.engine_hours)){
+    await rest('boat_engines',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({boat_id:newBoat.id,customer_id:user.id,engine_name:'Motor 1',engine_brand:d.engine_brand||null,engine_model:d.engine_model||null,engine_power_hp:n(d.engine_power_hp),engine_serial_number:d.engine_serial_number||null,engine_hours:n(d.engine_hours),is_primary:true})});
+   }
+  }
+  localStorage.setItem('mb_reg_done_'+user.id,'1');
+ }catch(e){console.warn('Registreringsdata kunne ikke færdiggøres',e)}
+}
+$('showSignup').onclick=()=>{$('loginPanel').classList.add('hidden');$('signupPanel').classList.remove('hidden');$('suEmail').value=$('email').value.trim()};$('cancelSignup').onclick=()=>{$('signupPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden')};
+$('signup').onclick=async()=>{const email=$('suEmail').value.trim(),password=$('suPassword').value,d=signupData();$('signupMsg').className='';$('signupMsg').textContent='';if(!$('suConsent').checked){$('signupMsg').className='err';$('signupMsg').textContent='Læs privatlivspolitikken og markér feltet, før du opretter bruger.';return}if(!d.full_name||!d.address||!d.postal_code||!d.city||!d.phone||!email){$('signupMsg').className='err';$('signupMsg').textContent='Udfyld navn, adresse, postnr., by, telefon og mail.';return}if(password.length<12){$('signupMsg').className='err';$('signupMsg').textContent='Adgangskoden skal være mindst 12 tegn.';return}try{const r=await auth('/signup',{method:'POST',body:JSON.stringify({email,password,data:{full_name:d.full_name,mb_registration:d}})});if(r.access_token&&r.user){session=r;user=r.user;localStorage.setItem(SK,JSON.stringify(session));$('loginArea').style.display='none';$('app').style.display='block';await bootstrapRegistration();await load()}else{$('signupMsg').className='ok';$('signupMsg').textContent='✓ Brugeren er oprettet. Tjek din mail og bekræft adressen. Derefter kan du logge ind.';$('email').value=email}}catch(e){$('signupMsg').className='err';$('signupMsg').textContent=e.message||'Brugeren kunne ikke oprettes.'}};
+$('login').onclick=async()=>{try{session=await auth('/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});localStorage.setItem(SK,JSON.stringify(session));user=session.user;$('loginArea').style.display='none';$('app').style.display='block';await bootstrapRegistration();await load()}catch(e){$('loginMsg').className='err';$('loginMsg').textContent=/email.not.confirmed/i.test(e.message)?'E-mailadressen er endnu ikke bekræftet. Kontakt MB BOATS for at få bekræftelsesmailen til at virke. Opret ikke en ny konto.':/invalid.login.credentials/i.test(e.message)?'E-mail eller adgangskode blev ikke godkendt. Kontakt MB BOATS, hvis nulstillingsmailen heller ikke virker.':e.message}};
+
+
+$('refreshCases').onclick=async()=>{
+ const b=$('refreshCases'), old=b.textContent;
+ try{b.disabled=true;b.textContent='↻ Henter...';await load();b.textContent='✓ Opdateret';setTimeout(()=>b.textContent=old,1200)}
+ catch(e){b.textContent=old;alert('Kunne ikke hente status: '+(e?.message||e))}
+ finally{b.disabled=false}
+};
+$('showHistory').onclick=()=>{$('historyCard').style.display='block';$('historyCard').scrollIntoView({behavior:'smooth'})};
+$('closeHistory').onclick=()=>$('historyCard').style.display='none';
+$('privacyInfo').onclick=openPrivacy;
+$('showPrivacySignup').onclick=openPrivacy;
+$('readPrivacyUpdate').onclick=openPrivacy;
+$('closePrivacy').onclick=closePrivacy;
+$('privacyModal').addEventListener('click',e=>{if(e.target===$('privacyModal'))closePrivacy()});
+$('ackPrivacy').onclick=async()=>{
+ const b=$('ackPrivacy'),old=b.textContent;b.disabled=true;b.textContent='Gemmer...';$('privacyActionMsg').className='';$('privacyActionMsg').textContent='';
+ try{
+  await rest('customer_profiles?id=eq.'+encodeURIComponent(user.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({privacy_policy_version:PRIVACY_VERSION,privacy_acknowledged_at:new Date().toISOString(),updated_at:new Date().toISOString()})});
+  profile.privacy_policy_version=PRIVACY_VERSION;$('privacyBanner').style.display='none';$('privacyActionMsg').className='ok';$('privacyActionMsg').textContent='✓ Det er registreret, at du har læst den aktuelle privatlivspolitik.';
+ }catch(e){$('privacyActionMsg').className='err';$('privacyActionMsg').textContent=e.message||String(e)}finally{b.disabled=false;b.textContent=old}
+};
+$('exportMyData').onclick=async()=>{
+ const b=$('exportMyData'),old=b.textContent;b.disabled=true;b.textContent='Henter...';$('privacyActionMsg').className='';$('privacyActionMsg').textContent='';
+ try{await downloadMyData();$('privacyActionMsg').className='ok';$('privacyActionMsg').textContent='✓ Din datafil er oprettet.'}
+ catch(e){$('privacyActionMsg').className='err';$('privacyActionMsg').textContent=e.message||String(e)}
+ finally{b.disabled=false;b.textContent=old}
+};
+$('sendPrivacyRequest').onclick=async()=>{
+ const type=$('privacyRequestType').value,msg=$('privacyRequestMessage').value.trim(),b=$('sendPrivacyRequest'),old=b.textContent;
+ $('privacyRequestMsg').className='';$('privacyRequestMsg').textContent='';
+ const duplicate=privacyRequests.find(r=>r.request_type===type&&['received','in_progress'].includes(r.status));
+ if(duplicate){$('privacyRequestMsg').className='notice';$('privacyRequestMsg').textContent='Du har allerede en '+privacyTypeLabel(type).toLowerCase()+'-anmodning under behandling.';return}
+ if(type==='deletion'&&!confirm('Vil du sende en anmodning om sletning? MB BOATS kan være juridisk forpligtet til at beholde visse regnskabs- og servicedata.'))return;
+ b.disabled=true;b.textContent='Sender...';
+ try{
+  const body='[PRIVATLIV:'+type+']'+(msg?'\n'+msg:'');
+  const rows=await rest('customer_messages',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({customer_id:user.id,body,status:'new'})});
+  if(rows?.[0])privacyRequests.unshift({id:rows[0].id,request_type:type,message:msg||null,status:'received',created_at:rows[0].created_at});$('privacyRequestMessage').value='';renderPrivacyRequests();$('privacyRequestMsg').className='ok';$('privacyRequestMsg').textContent='✓ Din anmodning er sendt til MB BOATS.';
+ }catch(e){$('privacyRequestMsg').className='err';$('privacyRequestMsg').textContent=e.message||String(e)}
+ finally{b.disabled=false;b.textContent=old}
+};
+$('resetPasswordInApp').onclick=async()=>{try{await auth('/recover?redirect_to='+encodeURIComponent(RECOVERY_REDIRECT),{method:'POST',body:JSON.stringify({email:user.email})});$('profileMsg').className='ok';$('profileMsg').textContent='✓ Der er sendt en mail til nulstilling af adgangskoden.'}catch(e){$('profileMsg').className='err';$('profileMsg').textContent=e.message}};
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installApp').style.display='inline-block'});
+$('installApp').onclick=async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installApp').style.display='none'};
+$('pushToggle').onclick=async()=>{
+ const permission=await mbNotificationPermission().catch(()=>Notification.permission||'default');
+ if(permission==='denied'){
+   mbPushSetUI('blocked','Notifikationer er blokeret for kunde.prøvesiden.dk. Åbn Chrome → Webstedsindstillinger → Tilladelser → Notifikationer og vælg Tillad. Gå derefter tilbage og tryk her igen.');
+   return;
+ }
+ await mbEnsurePushSubscription(true);
+};
+
+function updateAddEngineAssignmentUi(){
+ const sel=$('engineBoatSel'),primary=$('addEnginePrimary');
+ if(!sel||!primary)return;
+ const loose=sel.value==='__none__'||!sel.value;
+ if(loose){primary.checked=false;primary.disabled=true}
+ else primary.disabled=false;
+}
+$('showProfile').onclick=()=>{$('profileCard').style.display='block';$('profileCard').scrollIntoView({behavior:'smooth'})};
+$('closeProfile').onclick=()=>{profileDirty=false;$('profileCard').style.display='none'};
+$('showBoat').onclick=()=>{$('boatCard').style.display='block';$('boatCard').scrollIntoView({behavior:'smooth'})};
+$('closeBoat').onclick=()=>{$('boatCard').style.display='none';$('addBoatBox').style.display='none';$('addEngineBox').style.display='none'};
+$('boatSel').onchange=()=>{pendingServiceRequestKey=null;const e=engines.find(x=>same(x.id,$('engineSel').value));if(e&&!same(e.boat_id,$('boatSel').value))$('engineSel').value='';updateServiceTargetSummary()};
+$('engineSel').onchange=()=>{
+ pendingServiceRequestKey=null;
+ const e=engines.find(x=>same(x.id,$('engineSel').value));
+ if(e?.boat_id && boats.some(b=>same(b.id,e.boat_id)))$('boatSel').value=e.boat_id;
+ updateServiceTargetSummary();
+};
+$('showAddBoat').onclick=()=>{$('addBoatBox').style.display='block';$('addEngineBox').style.display='none';$('addBoatBox').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('cancelAddBoat').onclick=()=>$('addBoatBox').style.display='none';
+$('showAddEngine').onclick=()=>{$('engineBoatSel').value='__none__';updateAddEngineAssignmentUi();$('addEngineBox').style.display='block';$('addBoatBox').style.display='none';$('addEngineBox').scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('cancelAddEngine').onclick=()=>$('addEngineBox').style.display='none';
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-add-engine-for]');if(!b)return;e.preventDefault();$('engineBoatSel').value=b.getAttribute('data-add-engine-for')||'__none__';updateAddEngineAssignmentUi();$('addEngineBox').style.display='block';$('addBoatBox').style.display='none';$('addEngineBox').scrollIntoView({behavior:'smooth',block:'nearest'})});
+document.addEventListener('click',async e=>{
+ const btn=e.target.closest?.('[data-link-engine]');
+ if(!btn)return;
+ e.preventDefault();
+ const engineId=btn.getAttribute('data-link-engine');
+ const sel=document.querySelector('[data-link-engine-select="'+CSS.escape(engineId)+'"]');
+ if(!sel)return;
+ const old=btn.textContent;
+ btn.disabled=true;btn.textContent='Knytter…';
+ try{await linkLooseEngineToBoat(engineId,sel.value)}
+ catch(err){$('boatMsg').className='err';$('boatMsg').textContent=err?.message||String(err)}
+ finally{btn.disabled=false;btn.textContent=old}
+});
+$('engineBoatSel').onchange=updateAddEngineAssignmentUi;
+$('saveAddBoat').onclick=async()=>{
+ const btn=$('saveAddBoat'),old=btn.textContent;btn.disabled=true;btn.textContent='Gemmer...';$('boatMsg').className='';$('boatMsg').textContent='';
+ try{
+  const type=$('addBoatType').value,name=$('addBoatName').value.trim(),manufacturer=$('addBoatManufacturer').value.trim(),model=$('addBoatModel').value.trim(),year=$('addBoatYear').value.trim(),hull=$('addBoatHull').value.trim();
+  if(!name&&!manufacturer&&!model)throw new Error('Skriv mindst navn, mærke eller model på fartøjet.');
+  const rows=await rest('boats',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({customer_id:user.id,vessel_type:type,boat_name:name||null,manufacturer:manufacturer||null,model:model||name||manufacturer||'Fartøj',model_year:year?Number(year):null,hull_number:hull||null,is_active:true})});
+  $('addBoatName').value='';$('addBoatManufacturer').value='';$('addBoatModel').value='';$('addBoatYear').value='';$('addBoatHull').value='';$('addBoatBox').style.display='none';
+  await load();const newBoat=rows?.[0];if(newBoat&&$('engineBoatSel'))$('engineBoatSel').value=newBoat.id;
+  $('boatMsg').className='ok';$('boatMsg').textContent='✓ Fartøjet er tilføjet. Du kan nu tilføje en eller flere motorer.';
+ }catch(e){$('boatMsg').className='err';$('boatMsg').textContent=e.message||String(e)}finally{btn.disabled=false;btn.textContent=old}
+};
+$('saveAddEngine').onclick=async()=>{
+ const btn=$('saveAddEngine'),old=btn.textContent;btn.disabled=true;btn.textContent='Gemmer...';$('boatMsg').className='';$('boatMsg').textContent='';
+ try{
+  const selectedBoat=$('engineBoatSel').value;
+  const boatId=selectedBoat==='__none__'||!selectedBoat?null:selectedBoat;
+  const name=$('addEngineName').value.trim(),brand=$('addEngineBrand').value.trim(),model=$('addEngineModel').value.trim(),power=$('addEnginePower').value.trim(),serial=$('addEngineSerial').value.trim(),hours=$('addEngineHours').value.trim();
+  if(!name&&!brand&&!model&&!serial)throw new Error('Skriv mindst navn, mærke, model eller serienummer på motoren.');
+  const existing=boatId?enginesForBoat(boatId):[];
+  const makePrimary=!!boatId&&($('addEnginePrimary').checked||!existing.length);
+  if(makePrimary&&existing.some(x=>x.is_primary))await rest('boat_engines?boat_id=eq.'+encodeURIComponent(boatId)+'&is_primary=eq.true',{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({is_primary:false,updated_at:new Date().toISOString()})});
+  await rest('boat_engines',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({boat_id:boatId,customer_id:user.id,engine_name:name||null,engine_brand:brand||null,engine_model:model||null,engine_power_hp:power?Number(String(power).replace(',','.')):null,engine_serial_number:serial||null,engine_hours:hours?Number(String(hours).replace(',','.')):null,is_primary:makePrimary})});
+  $('addEngineName').value='';$('addEngineBrand').value='';$('addEngineModel').value='';$('addEnginePower').value='';$('addEngineSerial').value='';$('addEngineHours').value='';$('addEnginePrimary').checked=false;$('addEngineBox').style.display='none';
+  await load();$('boatMsg').className='ok';$('boatMsg').textContent=boatId?'✓ Motoren er tilføjet til fartøjet.':'✓ Motoren er gemt som løs motor uden båd.';
+ }catch(e){$('boatMsg').className='err';$('boatMsg').textContent=e.message||String(e)}finally{btn.disabled=false;btn.textContent=old}
+};
+async function openFreshNotifications(){
+ const card=$('notificationsCard');if(card)card.style.display='block';
+ const btn=$('refreshNotifications'),old=btn?.textContent;
+ if(btn){btn.disabled=true;btn.textContent='Henter…'}
+ try{
+   await load();
+   if(card)card.style.display='block';
+   card?.scrollIntoView({behavior:'smooth'});
+   await markCurrentNotificationsRead();
+ }
+ catch(e){console.warn('Kunne ikke hente nye beskeder',e);if(card)card.style.display='block'}
+ finally{if(btn){btn.disabled=false;btn.textContent=old||'↻ Hent nye'}}
+}
+$('showNotifications').onclick=openFreshNotifications;
+$('refreshNotifications').onclick=openFreshNotifications;
+$('openNewMessage').onclick=async()=>{
+ const banner=$('newMessageBanner');
+ const orderId=banner?.dataset?.orderId||'';
+ const notificationId=banner?.dataset?.notificationId||'';
+ if(orderId && orders.some(o=>same(o.id,orderId))){
+   if(notificationId)await markNotificationIdsRead([notificationId]);
+   await openCase(orderId);
+   return;
+ }
+ await openFreshNotifications();
+};
+$('showHistoryInvoices').onclick=()=>{$('historyCard').style.display='block';$('historyCard').scrollIntoView({behavior:'smooth'})};
+$('closeNotifications').onclick=()=>$('notificationsCard').style.display='none';
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-invoice-order]');
+ if(!btn)return;
+ e.preventDefault();
+ e.stopPropagation();
+ const id=btn.getAttribute('data-invoice-order');
+ if(!id)return;
+ const oldText=btn.textContent;
+ btn.disabled=true;
+ btn.textContent='🧾 Åbner faktura…';
+ try{
+   window.openInvoice(id);
+ }finally{
+   setTimeout(()=>{btn.disabled=false;btn.textContent=oldText},700);
+ }
+});
+
+
+$('activeCases').addEventListener('click',e=>{
+  const open=e.target.closest?.('[data-active-open]');
+  if(open){e.preventDefault();openCase(open.getAttribute('data-active-open'));return}
+  const edit=e.target.closest?.('[data-active-edit]');
+  if(edit){e.preventDefault();openEditFromOverview(edit.getAttribute('data-active-edit'));return}
+  const cancel=e.target.closest?.('[data-active-cancel]');
+  if(cancel){e.preventDefault();cancelOrderFromOverview(cancel.getAttribute('data-active-cancel'));return}
+});
+
+$('editBookingBtn').onclick=openEditBooking;
+$('closeEditBooking').onclick=()=>{$('editBookingCard').style.display='none'};
+$('cancelEditBooking').onclick=()=>{$('editBookingCard').style.display='none'};
+$('saveEditBooking').onclick=async()=>{
+ const o=orders.find(x=>same(x.id,selectedOrderId));if(!o)return;
+ const btn=$('saveEditBooking'),old=btn.textContent;btn.disabled=true;btn.textContent='Gemmer...';
+ $('editBookingMsg').className='';$('editBookingMsg').textContent='';
+ try{
+  const serviceType=$('editServiceType').value.trim();
+  if(!serviceType)throw new Error('Service/opgave må ikke være tom.');
+  const engineId=$('editEngineSel').value||null;
+  const engine=engines.find(e=>same(e.id,engineId));
+  const note=[
+   `Prioritet: ${$('editUrgency').value}`,
+   `Kontakt: ${$('editContactPref').value}`,
+   engine?`Motor: ${engineLabel(engine)}`:'',
+   $('editCustomerNote').value.trim()
+  ].filter(Boolean).join('\n');
+  const d=await rest('rpc/customer_update_service_order',{method:'POST',body:JSON.stringify({
+    p_order_id:o.id,
+    p_action:'update',
+    p_service_type:serviceType,
+    p_preferred_date:$('editPreferredDate').value||null,
+    p_preferred_time:$('editPreferredTime').value||null,
+    p_customer_note:note||null,
+    p_engine_id:engineId
+  })});
+  await load();
+  selectedOrderId=o.id;renderCase();
+  $('editBookingCard').style.display='none';
+  $('caseEditResult').className='ok';$('caseEditResult').textContent='✓ Bestillingen er opdateret og værkstedet kan se ændringerne.';
+  $('caseView').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){$('editBookingMsg').className='err';$('editBookingMsg').textContent=e.message||String(e)}
+ finally{btn.disabled=false;btn.textContent=old}
+};
+
+async function saveConsentPreferences(){
+ await refreshSessionIfNeeded(false);
+ const doSave=()=>fetch(UPDATE_CONSENTS,{
+   method:'POST',
+   headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
+   body:JSON.stringify({service_consent:!!$('serviceConsent')?.checked,marketing_consent:!!$('marketingConsent')?.checked}),
+   cache:'no-store',credentials:'omit'
+ });
+ let r=await doSave();
+ if(r.status===401&&session?.refresh_token){await refreshSessionIfNeeded(true);r=await doSave()}
+ const t=await r.text();let data={};try{data=t?JSON.parse(t):{}}catch{}
+ if(!r.ok||data?.error)throw new Error(data?.error||('HTTP '+r.status));
+ consents={service_consent:!!data.service_consent,marketing_consent:!!data.marketing_consent};
+ return data;
+}
+$('saveProfile').onclick=async()=>{try{await rest('customer_profiles?id=eq.'+encodeURIComponent(user.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({full_name:$('pfName').value.trim(),address:$('pfAddress').value.trim(),postal_code:$('pfPostal').value.trim(),city:$('pfCity').value.trim(),phone:$('pfPhone').value.trim()})});await saveConsentPreferences();profileDirty=false;$('profileMsg').className='ok';$('profileMsg').textContent='✓ Profil og beskedindstillinger er gemt';try{await load()}catch(refreshErr){console.warn('Profil gemt, men automatisk genindlæsning fejlede',refreshErr)}}catch(e){$('profileMsg').className='err';$('profileMsg').textContent=e.message}};
+$('forgotPassword').onclick=async()=>{const email=$('email').value.trim();if(!email){$('loginMsg').className='err';$('loginMsg').textContent='Skriv din e-mail først.';return}
+const btn=$('forgotPassword');btn.disabled=true;
+try{await auth('/recover?redirect_to='+encodeURIComponent(RECOVERY_REDIRECT),{method:'POST',body:JSON.stringify({email})});$('loginMsg').className='ok';$('loginMsg').textContent='Hvis mailadressen er tilknyttet en konto, forsøger systemet at sende et nulstillingslink. Tjek indbakke og spam. Tryk ikke gentagne gange.'}
+catch(e){$('loginMsg').className='err';$('loginMsg').textContent=/rate.limit|429|too many|over_email/i.test(e.message)?'Supabase har nået grænsen for nulstillingsmails. Prøv ikke igen nu. MB BOATS skal kontrollere e-mailafsendelsen på serveren.':(e.message||'Nulstillingsmail kunne ikke sendes. Kontakt MB BOATS.');}
+finally{btn.disabled=false}};
+let selectedServicePhotos=[];
+function photoKey(f){return `${f.name}-${f.size}-${f.lastModified}`}
+function addServicePhotos(files){
+ const merged=[...selectedServicePhotos,...files].filter(f=>f&&f.type?.startsWith('image/'));
+ selectedServicePhotos=[...new Map(merged.map(f=>[photoKey(f),f])).values()].slice(0,6);
+ renderServicePhotos();
+}
+function renderServicePhotos(){
+ const box=$('photoPreview'),count=$('photoCount');box.innerHTML='';
+ count.textContent=selectedServicePhotos.length?`${selectedServicePhotos.length} billede${selectedServicePhotos.length===1?'':'r'} valgt`:'Ingen billeder valgt';
+ selectedServicePhotos.forEach((f,i)=>{const item=document.createElement('div');item.className='photo-item';const img=document.createElement('img');const objectUrl=globalThis.URL.createObjectURL(f);img.src=objectUrl;img.alt='Valgt foto';img.onload=()=>globalThis.URL.revokeObjectURL(objectUrl);const rm=document.createElement('button');rm.type='button';rm.className='photo-remove';rm.textContent='×';rm.setAttribute('aria-label','Fjern billede');rm.onclick=()=>{selectedServicePhotos.splice(i,1);renderServicePhotos()};const name=document.createElement('div');name.className='photo-name';name.textContent=f.name||`Foto ${i+1}`;item.append(img,rm,name);box.appendChild(item)});
+}
+$('servicePhotos').onchange=()=>{addServicePhotos([...( $('servicePhotos').files||[] )]);$('servicePhotos').value=''};
+$('approveEstimate').onclick=async()=>{const o=orders.find(x=>same(x.id,selectedOrderId));if(!o)return;try{const body='Jeg godkender det viste prisoverslag på '+money(o.total_incl_vat)+' inkl. moms.';await rest('service_messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({order_id:o.id,customer_id:user.id,sender_id:user.id,sender_role:'customer',body})});$('approveMsg').className='ok';$('approveMsg').textContent='✓ Din godkendelse er sendt til værkstedet og gemt i samtalen.';await load()}catch(e){$('approveMsg').className='err';$('approveMsg').textContent=e.message}};
+
+$('newService').onclick=()=>{$('newServiceCard').style.display='block';$('serviceMsg').textContent='';refreshEngineSelect();updateServiceTargetSummary();$('newServiceCard').scrollIntoView({behavior:'smooth',block:'start'})};$('cancelNew').onclick=()=>{serviceDirty=false;pendingServiceRequestKey=null;$('newServiceCard').style.display='none'};$('refresh').onclick=async()=>{const b=$('refresh'),old=b.textContent;try{b.disabled=true;b.textContent='↻ Henter...';await load();b.textContent='✓ Opdateret';setTimeout(()=>b.textContent=old,1200)}catch(e){b.textContent=old;alert('Kunne ikke opdatere: '+(e?.message||e))}finally{b.disabled=false}};$('logout').onclick=async()=>{
+ const b=$('logout'),old=b?.textContent||'Log ud';
+ if(b){b.disabled=true;b.textContent='Logger ud...'}
+ try{await mbDisablePushBeforeLogout()}catch{}
+ localStorage.removeItem(SK);
+ location.reload();
+};
+$('serviceOtherCheck').onchange=()=>{
+  $('serviceOtherBox').style.display=$('serviceOtherCheck').checked?'block':'none';
+  if($('serviceOtherCheck').checked){$('serviceOtherText').focus()}else{$('serviceOtherText').value=''}
+};
+$('sendService').onclick=async()=>{
+ const sendBtn=$('sendService'); if(sendBtn.disabled)return;
+ const oldSendText=sendBtn.textContent; sendBtn.disabled=true; sendBtn.textContent='Sender...';
+ try{
+      if(!user){throw new Error('Du er ikke logget ind. Log ind igen og prøv på ny.')}
+      if(!boats?.length){throw new Error('Der er ingen båd eller vandscooter tilknyttet din konto endnu. Tilføj et fartøj først.')}
+      if(!$('boatSel').value){throw new Error('Vælg hvilket fartøj sagen drejer sig om.')}
+      const selectedEngine=engines.find(x=>same(x.id,$('engineSel').value));
+      if(selectedEngine){
+        if(!selectedEngine.boat_id)throw new Error('Den valgte motor er ikke knyttet til en båd eller jolle endnu.');
+        if(!same(selectedEngine.boat_id,$('boatSel').value))$('boatSel').value=selectedEngine.boat_id;
+      }
+      const selectedTypes=[...document.querySelectorAll('input[name="serviceType"]:checked')].map(x=>x.value);if(!selectedTypes.length){throw new Error('Vælg mindst én opgave, fx eftersyn eller vinterklargøring.')}if($('serviceOtherCheck').checked&&!$('serviceOtherText').value.trim()){throw new Error('Skriv hvad "Andet" drejer sig om.')}
+if(selectedServicePhotos.length){$('serviceMsg').className='notice';$('serviceMsg').textContent='Servicesagen og billederne sendes til MB BOATS...';}
+if(!pendingServiceRequestKey)pendingServiceRequestKey=(globalThis.crypto&&typeof globalThis.crypto.randomUUID==='function')?globalThis.crypto.randomUUID():('svc-'+Date.now()+'-'+Math.random().toString(36).slice(2,12));
+const d=await rest('rpc/customer_create_service_order',{method:'POST',body:JSON.stringify({
+  p_boat_id:$('boatSel').value,
+  p_engine_id:$('engineSel').value||null,
+  p_service_type:selectedTypes.join(' + '),
+  p_preferred_date:$('date').value||null,
+  p_preferred_time:null,
+  p_customer_note:[`Prioritet: ${$('urgency').selectedOptions[0].textContent}`,`Kontakt: ${$('contactPref').selectedOptions[0].textContent}`,selectedEngine?`Motor: ${engineLabel(selectedEngine)}`:'',$('serviceOtherCheck').checked?`Andet: ${$('serviceOtherText').value.trim()}`:'',$('note').value].filter(Boolean).join('\n')||null,
+  p_request_key:pendingServiceRequestKey
+})});$('serviceMsg').className='ok';$('serviceMsg').textContent='✓ Service-/reparationssagen er sendt til MB BOATS';selectedOrderId=d?.order?.id||selectedOrderId;
+const newOrderId=d?.order?.id;
+if(newOrderId){
+ const photoPaths=await uploadServicePhotos(newOrderId);
+ if(photoPaths.length){
+  await rest('service_messages',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({order_id:newOrderId,customer_id:user.id,sender_id:user.id,sender_role:'customer',body:`📷 ${photoPaths.length} foto vedhæftet.\n${photoPaths.map(x=>'Foto: '+x).join('\n')}`})});
+ }
+}document.querySelectorAll('input[name="serviceType"]').forEach(x=>x.checked=false);$('serviceOtherText').value='';$('serviceOtherBox').style.display='none';$('note').value='';$('date').value='';if($('engineSel'))$('engineSel').value='';$('servicePhotos').value='';if($('cameraInput'))$('cameraInput').value='';selectedServicePhotos=[];serviceDirty=false;pendingServiceRequestKey=null;renderServicePhotos();$('newServiceCard').style.display='none';await load();$('activeCases').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){$('serviceMsg').className='err';$('serviceMsg').textContent=e.message}finally{sendBtn.disabled=false;sendBtn.textContent=oldSendText}};
+$('sendMsg').onclick=async()=>{
+ const btn=$('sendMsg');
+ const body=$('message').value.trim();
+ if(!body){
+   $('chatMsg').className='err';
+   $('chatMsg').textContent='Skriv en besked først.';
+   return;
+ }
+ if(!selectedOrderId){
+   $('chatMsg').className='err';
+   $('chatMsg').textContent='Kunne ikke finde servicesagen. Åbn sagen igen og prøv.';
+   return;
+ }
+ const o=orders.find(x=>same(x.id,selectedOrderId));
+ if(!o){
+   $('chatMsg').className='err';
+   $('chatMsg').textContent='Servicesagen blev ikke fundet. Tryk Opdater og prøv igen.';
+   return;
+ }
+ const oldText=btn.textContent;
+ btn.disabled=true;
+ btn.textContent='Sender…';
+ $('chatMsg').className='notice';
+ $('chatMsg').textContent='Sender besked til MB BOATS…';
+ try{
+   const result=await rest('rpc/customer_send_service_message',{
+     method:'POST',
+     body:JSON.stringify({p_order_id:o.id,p_body:body})
+   });
+   $('message').value='';
+   $('chatMsg').className='ok';
+   $('chatMsg').textContent='✓ Beskeden er sendt til MB BOATS';
+   await load();
+   renderCase();
+   $('chat').scrollTop=$('chat').scrollHeight;
+   $('chatMsg').className='ok';
+   $('chatMsg').textContent='✓ Beskeden er sendt til MB BOATS';
+ }catch(e){
+   const friendly={
+     not_authenticated:'Du er ikke logget ind. Log ind igen og prøv.',
+     order_not_found:'Servicesagen blev ikke fundet.',
+     message_empty:'Skriv en besked først.',
+     message_too_long:'Beskeden er for lang. Maksimum er 4000 tegn.'
+   };
+   const msg=String(e?.message||e||'Ukendt fejl');
+   $('chatMsg').className='err';
+   $('chatMsg').textContent='Kunne ikke sende beskeden: '+(friendly[msg]||msg);
+ }finally{
+   btn.disabled=false;
+   btn.textContent=oldText;
+ }
+};
+async function refreshCustomerMessagesOnly(){
+ if(!user||document.hidden)return;
+ try{
+   await refreshSessionIfNeeded(false);
+   [messages,notifications]=await Promise.all([
+     rest('service_messages?customer_id=eq.'+encodeURIComponent(user.id)+'&select=*&order=created_at.asc'),
+     rest('customer_notifications?customer_id=eq.'+encodeURIComponent(user.id)+'&select=*&order=created_at.desc&limit=50')
+   ]);
+   updateMessageIndicators();
+   const caseVisible=$('caseView')?.style.display==='block' && selectedOrderId;
+   if(caseVisible){
+     const draft=$('message')?.value||'';
+     renderCase();
+     if($('message'))$('message').value=draft;
+     await markOrderNotificationsRead(selectedOrderId);
+   }
+ }catch(e){console.warn('Chat-opdatering fejlede',e)}
+}
+setInterval(()=>{
+ if(!user||document.hidden)return;
+ if(canAutoRefreshCustomer())load().catch(()=>{});
+ else refreshCustomerMessagesOnly();
+},10000);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden||!user)return;
+ if(canAutoRefreshCustomer())load().catch(()=>{});
+ else refreshCustomerMessagesOnly();
+});
+// V60: recovery callback and password update (the token is never logged or persisted).
+let recoveryToken=null;
+function recoveryMessage(text,isError=true){const msg=$('recoveryMsg');msg.className=isError?'err':'ok';msg.textContent=text;}
+function recoveryLoginMessage(text){$('loginMsg').className='err';$('loginMsg').textContent=text;}
+function recoveryPanelShow(){ $('loginPanel').classList.add('hidden');$('signupPanel').classList.add('hidden');$('recoveryPanel').classList.remove('hidden'); }
+async function v60ConsumeRecoveryLink(){
+ const frag=new URLSearchParams(location.hash.slice(1)),query=new URLSearchParams(location.search);
+ const type=frag.get('type')||query.get('type');
+ const error=frag.get('error')||query.get('error');
+ const isRecovery=type==='recovery'||Boolean(frag.get('access_token')&&location.hash.includes('type=recovery'));
+ if(error){history.replaceState(null,'',location.pathname);recoveryLoginMessage('Linket til adgangskoden er ugyldigt eller udløbet. Få et nyt link, når e-mailafsendelsen fungerer.');return true;}
+ if(!isRecovery)return false;
+ try{
+  let token=frag.get('access_token');
+  if(!token&&query.get('token_hash')){
+   const data=await auth('/verify',{method:'POST',body:JSON.stringify({type:'recovery',token_hash:query.get('token_hash')})});
+   token=data?.access_token;
+  }
+  if(!token)throw new Error('Linket indeholder ingen gyldig adgang. Åbn det direkte fra e-mailen.');
+  const res=await fetch(URL+'/auth/v1/user',{headers:{apikey:KEY,Authorization:'Bearer '+token},cache:'no-store'});
+  if(!res.ok)throw new Error('Nulstillingslinket er udløbet eller ugyldigt.');
+  recoveryToken=token;
+  history.replaceState(null,'',location.pathname);
+  recoveryPanelShow();
+ }catch(e){history.replaceState(null,'',location.pathname);recoveryLoginMessage(e.message||'Nulstillingslinket kunne ikke åbnes.');}
+ return true;
+}
+$('recoverySave').onclick=async()=>{
+ const one=$('recoveryNewPassword').value,two=$('recoveryConfirmPassword').value;
+ if(one.length<12){recoveryMessage('Adgangskoden skal være mindst 12 tegn.');return;}
+ if(one!==two){recoveryMessage('De to adgangskoder er ikke ens.');return;}
+ if(!recoveryToken){recoveryMessage('Åbn nulstillingslinket igen.');return;}
+ const btn=$('recoverySave');btn.disabled=true;
+ try{
+  const res=await fetch(URL+'/auth/v1/user',{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+recoveryToken,'Content-Type':'application/json'},body:JSON.stringify({password:one}),cache:'no-store'});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data?.msg||data?.message||'Kunne ikke opdatere adgangskoden');
+  recoveryToken=null;
+  $('recoveryNewPassword').value='';$('recoveryConfirmPassword').value='';
+  // Prevent old sessions on the device from bypassing normal login.
+  session=null;user=null;localStorage.removeItem(SK);
+  $('recoveryPanel').classList.add('hidden');$('loginPanel').classList.remove('hidden');
+  $('loginMsg').className='ok';$('loginMsg').textContent='✓ Ny adgangskode gemt. Log ind med din e-mail og den nye adgangskode.';
+ }catch(e){recoveryMessage(e.message||'Adgangskoden kunne ikke gemmes.');}
+ finally{btn.disabled=false;}
+};
+(async()=>{const recoveryHandled=await v60ConsumeRecoveryLink();if(recoveryHandled)return;
+ try{session=JSON.parse(localStorage.getItem(SK)||'null');if(session?.access_token){try{await refreshSessionIfNeeded(false);user=await auth('/user')}catch(e){if(session?.refresh_token){await refreshSessionIfNeeded(true);user=await auth('/user')}else throw e}$('loginArea').style.display='none';$('app').style.display='block';await bootstrapRegistration();await load()}}catch{localStorage.removeItem(SK)}})();
+window.addEventListener('offline',()=>{document.body.dataset.offline='1';alert('Du er offline. Appen viser det, der allerede er hentet, men nye beskeder og bookinger kan først sendes, når forbindelsen er tilbage.')});
+window.addEventListener('online',()=>{document.body.dataset.offline='';if(user)load().catch(()=>{})});
+
+const togglePassword=$('togglePassword');
+if(togglePassword)togglePassword.onclick=()=>{const i=$('password');const show=i.type==='password';i.type=show?'text':'password';togglePassword.textContent=show?'🙈':'👁';};
+const cameraInput=$('cameraInput');
+if(cameraInput)cameraInput.onchange=()=>{const f=cameraInput.files?.[0];if(!f)return;addServicePhotos([f]);cameraInput.value=''};
+
+async function uploadServicePhotos(orderId){
+ const unique=[...selectedServicePhotos];
+ if(!unique.length)return [];
+ await refreshSessionIfNeeded(false);const sess=session; if(!sess?.access_token||!user?.id)throw new Error('Du er ikke logget ind');
+ const uploaded=[];
+ for(const f of unique){
+  const ext=(f.name.split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').toLowerCase()||'jpg';
+  const path=`${user.id}/${orderId}/${((globalThis.crypto&&typeof globalThis.crypto.randomUUID==='function')?globalThis.crypto.randomUUID():('mb-'+Date.now()+'-'+Math.random().toString(36).slice(2,12)))}.${ext}`;
+  const r=await fetch(`${URL}/storage/v1/object/service-photos/${path}`,{method:'POST',headers:{apikey:KEY,Authorization:`Bearer ${sess.access_token}`,'Content-Type':f.type||'image/jpeg'},body:f});
+  if(!r.ok){let x={};try{x=await r.json()}catch{};throw new Error(x.message||x.error||'Foto kunne ikke uploades')}
+  uploaded.push(path);
+ }
+ return uploaded;
+}
+</script>
+
+<script id="mbV65Shop">
+/* MB BOATS KUNDE V65 – butik: bådudstyr, både og påhængsmotorer.
+ * Selvstændig blok: læser/skriver kun products, product_orders og
+ * product_order_items via eksisterende rest()-helper. Rører ikke
+ * service-flowet eller andre tabeller.
+ */
+(function(){
+let shopProducts=[];
+let shopCategory='alle';
+let shopCart=[]; // [{product_id,name,price_ex_vat,price_incl_vat,stock_quantity,qty}]
+
+function shopCatLabel(c){
+  return {alle:'Alle',udstyr:'Udstyr',baad:'Både',paahaengsmotor:'Påhængsmotorer',andet:'Andet'}[c]||c;
+}
+function renderShopCatTabs(){
+  const cats=['alle','udstyr','baad','paahaengsmotor','andet'];
+  const present=new Set(shopProducts.map(p=>p.category));
+  const show=cats.filter(c=>c==='alle'||present.has(c));
+  document.getElementById('shopCategoryTabs').innerHTML=show.map(c=>
+    `<button type="button" class="shop-cat-btn${c===shopCategory?' active':''}" data-cat="${c}">${esc(shopCatLabel(c))}</button>`
+  ).join('');
+  document.querySelectorAll('.shop-cat-btn').forEach(b=>b.onclick=()=>{shopCategory=b.dataset.cat;renderShopCatTabs();renderShopProducts()});
+}
+function renderShopProducts(){
+  const list=document.getElementById('shopProductList');
+  const rows=shopProducts.filter(p=>shopCategory==='alle'||p.category===shopCategory);
+  if(!rows.length){list.innerHTML='<div class="empty">Ingen produkter i denne kategori lige nu.</div>';return}
+  list.innerHTML=rows.map(p=>{
+    const inCart=shopCart.find(c=>c.product_id===p.id);
+    const qty=inCart?inCart.qty:0;
+    const stockClass=p.stock_quantity<=0?'out':(p.stock_quantity<=3?'low':'');
+    const stockText=p.stock_quantity<=0?'Ikke på lager':(p.stock_quantity<=3?`Kun ${p.stock_quantity} tilbage`:`${p.stock_quantity} på lager`);
+    return `<div class="shop-item" data-product="${p.id}">
+      ${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:'<div class="ph">🛍</div>'}
+      <div>
+        <div class="name">${esc(p.name)}</div>
+        ${p.description?`<div class="muted" style="font-size:12px">${esc(p.description)}</div>`:''}
+        <div class="price">${money(p.price_incl_vat)}</div>
+        <div class="stock ${stockClass}">${stockText}</div>
+        <div class="qtyrow">
+          <button type="button" class="gray shop-qty-minus" ${qty<=0?'disabled':''}>−</button>
+          <input type="text" inputmode="numeric" class="shop-qty-input" value="${qty}" readonly>
+          <button type="button" class="secondary shop-qty-plus" ${p.stock_quantity<=0||qty>=p.stock_quantity?'disabled':''}>+</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  list.querySelectorAll('.shop-item').forEach(el=>{
+    const pid=el.dataset.product;
+    const p=shopProducts.find(x=>x.id===pid);
+    el.querySelector('.shop-qty-plus')?.addEventListener('click',()=>shopChangeQty(p,1));
+    el.querySelector('.shop-qty-minus')?.addEventListener('click',()=>shopChangeQty(p,-1));
+  });
+}
+function shopChangeQty(p,delta){
+  let line=shopCart.find(c=>c.product_id===p.id);
+  if(!line){
+    if(delta<=0)return;
+    line={product_id:p.id,name:p.name,price_ex_vat:Number(p.price_ex_vat),price_incl_vat:Number(p.price_incl_vat),stock_quantity:p.stock_quantity,qty:0};
+    shopCart.push(line);
+  }
+  line.qty=Math.max(0,Math.min(p.stock_quantity,line.qty+delta));
+  shopCart=shopCart.filter(c=>c.qty>0);
+  renderShopProducts();
+  renderShopCart();
+}
+function renderShopCart(){
+  const box=document.getElementById('shopCartBox');
+  if(!shopCart.length){box.style.display='none';return}
+  box.style.display='block';
+  document.getElementById('shopCartLines').innerHTML=shopCart.map(c=>
+    `<div class="shop-cartline"><span>${c.qty} × ${esc(c.name)}</span><span>${money(c.price_incl_vat*c.qty)} <button type="button" data-remove="${c.product_id}">Fjern</button></span></div>`
+  ).join('');
+  document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
+    shopCart=shopCart.filter(c=>c.product_id!==b.dataset.remove);
+    renderShopProducts();renderShopCart();
+  });
+  const total=shopCart.reduce((s,c)=>s+c.price_incl_vat*c.qty,0);
+  document.getElementById('shopCartTotal').textContent=money(total);
+}
+function shopOrderStatusLabel(s){
+  return {requested:'Modtaget',confirmed:'Bekræftet',paid:'Betalt',ready_for_pickup:'Klar til afhentning',picked_up:'Afhentet',cancelled:'Annulleret'}[s]||s;
+}
+async function loadShopProducts(){
+  shopProducts=await rest('products?is_active=eq.true&select=*&order=category,name');
+  renderShopCatTabs();
+  renderShopProducts();
+}
+async function loadMyShopOrders(){
+  const box=document.getElementById('shopMyOrders');
+  box.innerHTML='Henter...';
+  try{
+    const rows=await rest('product_orders?customer_id=eq.'+encodeURIComponent(user.id)+'&select=*,product_order_items(*)&order=created_at.desc');
+    if(!rows.length){box.innerHTML='<div class="empty">Ingen butiksordrer endnu.</div>';return}
+    box.innerHTML=rows.map(o=>`<div class="shop-order-row">
+      <div class="section-title"><b>${shopOrderStatusLabel(o.status)}</b><b>${money(o.total_incl_vat)}</b></div>
+      <div class="muted" style="font-size:12px">${new Date(o.created_at).toLocaleDateString('da-DK')} · ${(o.product_order_items||[]).map(i=>`${i.quantity}× ${esc(i.product_name)}`).join(', ')}</div>
+    </div>`).join('');
+  }catch(e){box.innerHTML='<div class="err">Kunne ikke hente dine ordrer.</div>'}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const show=document.getElementById('showShop');
+  const card=document.getElementById('shopCard');
+  const close=document.getElementById('shopClose');
+  const send=document.getElementById('shopSendOrder');
+  const refresh=document.getElementById('shopRefreshOrders');
+  if(!show||!card||!close||!send)return;
+  show.addEventListener('click',async()=>{
+    card.style.display='block';
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+    document.getElementById('shopOrderMsg').textContent='';
+    try{await loadShopProducts()}catch(e){document.getElementById('shopProductList').innerHTML='<div class="err">Kunne ikke hente produkter lige nu.</div>'}
+    loadMyShopOrders();
+  });
+  close.addEventListener('click',()=>{card.style.display='none'});
+  refresh?.addEventListener('click',loadMyShopOrders);
+  send.addEventListener('click',async()=>{
+    if(send.disabled)return;
+    const status=document.getElementById('shopOrderMsg');
+    if(!user?.id||!session?.access_token){status.className='err';status.textContent='Log ind for at sende bestillingen.';return}
+    if(!shopCart.length){status.className='err';status.textContent='Din kurv er tom.';return}
+    send.disabled=true;status.className='';status.textContent='Sender...';
+    try{
+      const items=shopCart.map(c=>({product_id:c.product_id,quantity:c.qty}));
+      const note=document.getElementById('shopNote').value.trim()||null;
+      await rest('rpc/place_product_order',{method:'POST',body:JSON.stringify({items,note})});
+      shopCart=[];
+      renderShopCart();
+      document.getElementById('shopNote').value='';
+      status.className='ok';status.textContent='Bestilling sendt! Du kan følge status under "Mine butiksordrer".';
+      await loadShopProducts();
+      await loadMyShopOrders();
+    }catch(e){
+      status.className='err';status.textContent=e.message||'Kunne ikke sende bestillingen.';
+    }finally{
+      send.disabled=false;
+    }
+  });
+});
+})();
+</script>
+
+<script id="mbV61MotorTrade">
+/* MB BOATS KUNDE V61 – køb/salg af nye og brugte motorer.
+ * Only authenticated customers can submit. Reuses existing
+ * customer_messages and its RLS; never touches service orders.
+ */
+document.addEventListener('DOMContentLoaded',()=>{
+  const show=document.getElementById('showMotorTrade');
+  const card=document.getElementById('motorTradeCard');
+  const close=document.getElementById('motorTradeClose');
+  const form=document.getElementById('motorTradeForm');
+  const status=document.getElementById('motorTradeMsg');
+  const send=document.getElementById('motorTradeSend');
+  if(!show||!card||!close||!form||!status||!send)return;
+  show.addEventListener('click',()=>{
+    card.style.display='block';
+    status.textContent='';
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  close.addEventListener('click',()=>{card.style.display='none'});
+  form.addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    if(send.disabled)return;
+    if(!user?.id||!session?.access_token){
+      status.className='err';
+      status.textContent='Log ind for at sende forespørgslen.';
+      return;
+    }
+    const action=document.getElementById('motorTradeAction').value;
+    const condition=document.getElementById('motorTradeCondition').value;
+    const name=document.getElementById('motorTradeName').value.trim();
+    const serial=document.getElementById('motorTradeSerial').value.trim();
+    const hp=Number(document.getElementById('motorTradeHp').value);
+    if(!['koeb','salg'].includes(action)||!['ny','brugt'].includes(condition)
+       ||!name||name.length>100||!serial||serial.length>100
+       ||!Number.isFinite(hp)||hp<=0||hp>3000){
+      status.className='err';
+      status.textContent='Udfyld motornavn, stel-/serienummer og gyldigt HK.';
+      return;
+    }
+    const body=[
+      '[MOTORHANDEL]',
+      'Ønske: '+(action==='koeb'?'Køb':'Salg'),
+      'Tilstand: '+(condition==='ny'?'Ny':'Brugt'),
+      'Motornavn: '+name,
+      'Stel-/serienummer: '+serial,
+      'HK: '+hp.toLocaleString('da-DK')
+    ].join('\n');
+    send.disabled=true;
+    send.textContent='Sender…';
+    status.className='muted';
+    status.textContent='Gemmer forespørgslen…';
+    try{
+      const result=await rest('customer_messages',{
+        method:'POST',
+        headers:{Prefer:'return=representation'},
+        body:JSON.stringify({customer_id:user.id,body,status:'new'})
+      });
+      if(!Array.isArray(result)||!result[0]?.id)
+        throw new Error('Serveren bekræftede ikke gemningen.');
+      status.className='ok';
+      status.textContent='✓ Forespørgslen er gemt hos MB BOATS. Det er ikke en købsaftale eller faktura.';
+      form.reset();
+    }catch(error){
+      status.className='err';
+      status.textContent='Kunne ikke bekræfte forespørgslen. Prøv igen eller kontakt MB BOATS. '+String(error?.message||'');
+    }finally{
+      send.disabled=false;
+      send.textContent='Send forespørgsel til MB BOATS';
+    }
+  });
+});
+</script>
+<style id="mb-v63-offer-style">
+.mb-v63-offer{margin:12px 0;border:1px solid #bed5ea;border-radius:18px;background:#f5faff;padding:15px}
+.mb-v63-offer h3{margin:0 0 8px;color:#0c2d50;font-size:18px}
+.mb-v63-offer .price{font-size:24px;font-weight:900;color:#09325b;margin:8px 0}
+.mb-v63-offer .details{background:#fff;border:1px solid #d6e4ee;border-radius:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.6;max-height:370px;overflow-y:auto}
+.mb-v63-offer .respond{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mb-v63-offer .respond button{flex:1 1 145px}
+.mb-v63-offer .offer-state{font-weight:800;margin:10px 0;color:#164b70}
+</style>
+<script id="mb-v63-customer-offers">
+/* V63: independent, customer-only offer display and response.
+   It never creates an invoice or touches existing service orders.
+   RPC enforces customer identity and single-use status transitions server-side. */
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  let offers = [];
+  let requestBusy = false;
+  const stateLabel = {sent:'Afventer dit svar',accepted:'✓ Godkendt',declined:'✕ Afvist',withdrawn:'Trukket tilbage'};
+  const date = s => s ? new Date(s).toLocaleDateString('da-DK') : '—';
+  const localToday = () => new Intl.DateTimeFormat('en-CA', {
+    year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/Copenhagen'
+  }).format(new Date());
+  const moneyOre = ore => new Intl.NumberFormat('da-DK', {style:'currency',currency:'DKK'}).format(Number(ore) / 100);
+  const visible = () => el('customerOffersCard')?.style.display !== 'none';
+  const renderOffers = () => {
+    const box = el('customerOffersList');
+    if (!box) return;
+    const pending = offers.filter(o => o.status === 'sent' && (!o.valid_until || o.valid_until >= localToday())).length;
+    const toggle = el('showOffers');
+    if (toggle) toggle.textContent = pending ? '📄 Mine tilbud (' + pending + ')' : '📄 Mine tilbud';
+    if (!offers.length) { box.innerHTML = '<div class="empty">Du har ingen tilbud fra MB BOATS endnu.</div>'; return; }
+    box.innerHTML = offers.map(o => {
+      const expired = !!o.valid_until && o.valid_until < localToday();
+      const canRespond = o.status === 'sent' && !expired;
+      const status = expired && o.status === 'sent' ? 'Tilbuddet er udløbet' : (stateLabel[o.status] || 'Status ukendt');
+      return `<article class="mb-v63-offer" data-offer-id="${esc(o.id)}">
+        <h3>${esc(o.title || 'Tilbud fra MB BOATS')}</h3>
+        <div class="muted">Modtaget ${esc(date(o.created_at))}${o.valid_until?' · Gyldigt til '+esc(date(o.valid_until+'T12:00:00')):''}</div>
+        <div class="muted" style="margin-top:10px">Tilbudsværdi før eventuel indbytte</div>
+        <div class="price">${esc(moneyOre(o.price_incl_vat_ore))}</div>
+        <div class="offer-state">${esc(status)}</div>
+        <div class="details">${esc(o.body || '')}</div>
+        ${canRespond ? `<div class="respond"><button class="alt" type="button" data-offer-answer="accepted" data-offer-id="${esc(o.id)}">✓ Godkend tilbud</button><button class="secondary" type="button" data-offer-answer="declined" data-offer-id="${esc(o.id)}">✕ Afvis tilbud</button></div>` : ''}
+        <div class="muted" style="font-size:12px;margin-top:9px">Et svar registreres hos MB BOATS. Dette er ikke en betaling eller en faktura.</div>
+      </article>`;
+    }).join('');
+  };
+  const loadOffers = async () => {
+    if (!user?.id || !session?.access_token) return;
+    try {
+      const list = await rest('customer_offers?customer_id=eq.' + encodeURIComponent(user.id) +
+        '&select=id,title,body,price_incl_vat_ore,status,valid_until,created_at,responded_at&order=created_at.desc&limit=50');
+      if (!Array.isArray(list)) throw new Error('Ugyldigt svar fra databasen.');
+      offers = list;
+      renderOffers();
+    } catch (error) {
+      offers = [];
+      const box = el('customerOffersList');
+      if (box) {
+        const missing = /customer_offers|does not exist|could not find the table|HTTP 404|PGRST205|42P01/i.test(error?.message || '');
+        box.textContent = missing ? 'Tilbudsfunktionen er endnu ikke aktiveret af MB BOATS. Dine øvrige funktioner virker fortsat.' :
+          'Tilbud kunne ikke hentes. Prøv Opdater tilbud. (' + String(error?.message || 'Ukendt fejl') + ')';
+      }
+      const toggle = el('showOffers'); if (toggle) toggle.textContent = '📄 Mine tilbud';
+    }
+  };
+  window.mbV63LoadOffers = loadOffers;
+  el('showOffers')?.addEventListener('click', async () => {
+    el('customerOffersCard').style.display = 'block';
+    el('customerOffersCard').scrollIntoView({behavior:'smooth',block:'start'});
+    await loadOffers();
+  });
+  el('closeOffers')?.addEventListener('click', () => el('customerOffersCard').style.display = 'none');
+  el('refreshOffers')?.addEventListener('click', loadOffers);
+  el('customerOffersList')?.addEventListener('click', async e => {
+    const btn = e.target?.closest?.('[data-offer-answer]');
+    if (!btn || requestBusy) return;
+    const id = btn.dataset.offerId;
+    const decision = btn.dataset.offerAnswer;
+    const matching = offers.find(o => o.id === id);
+    if (!matching || matching.status !== 'sent' || !['accepted','declined'].includes(decision)) return;
+    const verb = decision === 'accepted' ? 'godkende' : 'afvise';
+    if (!window.confirm('Vil du ' + verb + ' tilbuddet "' + matching.title + '"? Dit svar bliver registreret hos MB BOATS.')) return;
+    requestBusy = true;
+    const buttons = [...el('customerOffersList').querySelectorAll('[data-offer-answer]')];
+    buttons.forEach(b => b.disabled = true);
+    try {
+      // An RLS-safe database function checks auth.uid(), status and expiry atomically.
+      const changed = await rest('rpc/mb_offer_respond', {
+        method:'POST',body:JSON.stringify({p_offer_id:id,p_decision:decision})
+      });
+      if (changed !== true) throw new Error('Tilbuddet er allerede besvaret, udløbet eller kan ikke ændres.');
+      await loadOffers();
+      window.alert('Tak. Dit svar er registreret hos MB BOATS.');
+    } catch (error) {
+      window.alert('Svaret blev ikke bekræftet: ' + String(error?.message || 'Ukendt fejl') + '. Prøv at opdatere tilbuddene.');
+      await loadOffers();
+    } finally { requestBusy = false; buttons.forEach(b => b.disabled = false); }
+  });
+  document.querySelectorAll('.version-stamp').forEach(stamp => {
+    stamp.textContent = 'MB BOATS Kunde · 2026-11-12 · v64 · BESKEDIKON';
+  });
+})();
+</script>
+</body></html>
