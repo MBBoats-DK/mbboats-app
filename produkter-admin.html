@@ -1,0 +1,330 @@
+<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB BOATS · Produkter (admin)</title>
+<style>
+:root{--navy:#08284a;--blue:#1477d4;--green:#16803c;--bg:#f3f6f9;--line:#d9e2ea;--muted:#68768a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:#14212b}
+header{position:sticky;top:0;background:var(--navy);color:#fff;padding:14px 16px;z-index:5}header b{font-size:20px}
+main{max-width:720px;margin:auto;padding:0 14px 60px}
+.hero{height:34vh;min-height:230px;max-height:340px;position:relative;overflow:hidden;background:linear-gradient(135deg,#08284a,#0d568f);margin:0 -14px}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,24,44,.22),rgba(5,25,48,.46) 50%,rgba(5,25,48,.9))}
+.hero-brand{position:absolute;z-index:2;left:22px;top:22px;display:flex;align-items:center;gap:12px;color:#fff;text-shadow:0 2px 12px #0006}
+.hero-mark{font-weight:950;font-style:italic;font-size:34px;letter-spacing:-3px}
+.hero-brand div{display:flex;flex-direction:column}.hero-brand strong{font-size:20px;letter-spacing:1px}.hero-brand small{font-size:11px;opacity:.88}
+.hero-copy{position:absolute;z-index:2;left:22px;right:22px;bottom:22px;color:#fff;text-shadow:0 2px 15px #0006}
+.hero-copy span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:800}
+.hero-copy strong{display:block;font-size:30px;line-height:1.05;margin-top:6px}
+.topcard{position:relative;z-index:3;margin:-20px 0 0;border-radius:20px;box-shadow:0 18px 45px rgba(8,40,74,.15)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0}
+h2,h3{color:var(--navy)}
+label{font-size:12px;font-weight:800;color:#40516a;display:block;margin-top:8px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #becbd8;border-radius:10px;margin:4px 0 8px;background:#fff;font-size:15px}
+button{border:0;border-radius:11px;padding:11px 14px;font-weight:800;background:var(--navy);color:#fff;margin:3px 0;cursor:pointer}
+button.alt{background:var(--blue)}button.gray{background:#64748b}button.danger{background:#a32121}
+button:disabled{opacity:.6;cursor:wait}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.product-row{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;border-top:1px solid #edf1f5;padding:10px 0}
+.product-row:first-child{border-top:0}
+.product-row img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#eef3f7}
+.product-row .ph{width:56px;height:56px;border-radius:8px;background:#eef3f7;display:flex;align-items:center;justify-content:center;font-size:22px;color:#9fb0c2}
+.product-row .name{font-weight:800}
+.product-row .meta{color:var(--muted);font-size:12px;margin-top:2px}
+.ok{background:#e8f7ef;color:#155b2b;padding:9px;border-radius:10px;margin-top:8px}
+.err{background:#fdecec;color:#8a1c1c;padding:9px;border-radius:10px;margin-top:8px}
+.muted{color:var(--muted);font-size:12px}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;background:#eaf4ff;color:#0b4c7d;font-size:10px;font-weight:800}
+.badge.off{background:#f3f4f6;color:#64748b}
+.hidden{display:none!important}
+.photo-preview{width:120px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin-top:8px;display:none}
+</style></head>
+<body>
+<div class="hero" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="metadata" src="https://www.mbboats.dk/shop/wp-content/uploads/2025/10/99a82400-5f31-42c7-bf88-68eaca905491.mp4"></video>
+  <div class="hero-shade"></div>
+  <div class="hero-brand"><span class="hero-mark">MB</span><div><strong>BOATS</strong><small>Salg · Service · Reparation</small></div></div>
+  <div class="hero-copy"><span>Medarbejder</span><strong>Produkter</strong></div>
+</div>
+<main>
+
+<div id="loginCard" class="card topcard">
+  <h2>Log ind som medarbejder</h2>
+  <p class="muted">Brug din almindelige medarbejder-login (samme som Værkstedsappen).</p>
+  <label>E-mail</label><input id="loginEmail" type="email" autocomplete="username">
+  <label>Adgangskode</label><input id="loginPassword" type="password" autocomplete="current-password">
+  <button id="loginBtn" class="alt">Log ind</button>
+  <div id="loginMsg"></div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="card topcard">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b id="who"></b>
+      <button id="logoutBtn" class="gray">Log ud</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Tilføj produkt</h2>
+    <label>Kategori</label>
+    <select id="pCategory">
+      <option value="udstyr">Udstyr</option>
+      <option value="baad">Både</option>
+      <option value="paahaengsmotor">Påhængsmotorer</option>
+      <option value="andet">Andet</option>
+    </select>
+    <label>Navn</label><input id="pName" placeholder="Fx Redningsvest - Voksen">
+    <label>Beskrivelse (valgfrit)</label><textarea id="pDescription" placeholder="Kort beskrivelse til kunden"></textarea>
+    <div class="grid2">
+      <div><label>Pris ekskl. moms (kr.)</label><input id="pPrice" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div><label>Antal på lager</label><input id="pStock" type="number" min="0" step="1" inputmode="numeric"></div>
+    </div>
+    <div class="grid2">
+      <div><label>Stregkode / EAN (valgfrit)</label><input id="pBarcode" placeholder="Scan eller indtast"></div>
+      <div><label>Varenummer / SKU (valgfrit)</label><input id="pSku"></div>
+    </div>
+    <label>Foto (valgfrit)</label>
+    <div>
+      <label style="display:inline-flex;align-items:center;padding:10px 12px;border-radius:10px;background:#eef5fa;border:1px solid #c8d9e6;font-weight:700;cursor:pointer">📷 Tag/vælg foto
+        <input id="pPhoto" type="file" accept="image/*" style="display:none">
+      </label>
+    </div>
+    <img id="pPhotoPreview" class="photo-preview">
+    <button id="saveProductBtn" class="alt" style="width:100%;margin-top:10px">Gem produkt</button>
+    <div id="saveMsg"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">Produkter</h2>
+      <button id="refreshBtn" class="gray">↻ Opdater</button>
+    </div>
+    <div id="productList" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<div id="editOverlay" class="hidden" style="position:fixed;inset:0;background:rgba(8,25,43,.6);z-index:50;padding:14px;overflow:auto">
+  <div class="card" style="max-width:640px;margin:30px auto">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">Rediger produkt</h2>
+      <button id="editClose" class="gray">Luk</button>
+    </div>
+    <label>Navn</label><input id="ePName">
+    <label>Kategori</label>
+    <select id="eCategory"><option value="udstyr">Udstyr</option><option value="baad">Både</option><option value="paahaengsmotor">Påhængsmotorer</option><option value="andet">Andet</option></select>
+    <label>Beskrivelse</label><textarea id="ePDescription"></textarea>
+    <div class="grid2">
+      <div><label>Pris ekskl. moms</label><input id="ePPrice" type="number" min="0" step="0.01"></div>
+      <div><label>Antal på lager</label><input id="ePStock" type="number" min="0" step="1"></div>
+    </div>
+    <div class="grid2">
+      <div><label>Stregkode / EAN</label><input id="ePBarcode"></div>
+      <div><label>SKU</label><input id="ePSku"></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input id="ePActive" type="checkbox" style="width:auto;margin:0"> Aktiv (synlig for kunder)</label>
+    <div class="grid2" style="margin-top:10px">
+      <button id="eSaveBtn" class="alt">Gem ændringer</button>
+      <button id="eDeleteBtn" class="danger">Deaktiver produkt</button>
+    </div>
+    <div id="editMsg"></div>
+  </div>
+</div>
+
+</main>
+<script>
+const URL="https://jkpddcypiupgsrmelarp.supabase.co",KEY="sb_publishable_tCh9820GcEekEU_j6gOJfQ_ZtK1uhiV",SK="mb_products_admin_session";
+const $=id=>document.getElementById(id);
+const money=v=>new Intl.NumberFormat('da-DK',{style:'currency',currency:'DKK'}).format(Number(v||0));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let session=null,user=null,products=[],editingId=null;
+
+async function authCall(path,opt={}){
+  const h={apikey:KEY,'Content-Type':'application/json',...(opt.headers||{})};
+  if(session?.access_token)h.Authorization='Bearer '+session.access_token;
+  const r=await fetch(URL+'/auth/v1'+path,{...opt,headers:h});
+  const t=await r.text();let b={};try{b=t?JSON.parse(t):{}}catch{}
+  if(!r.ok)throw new Error(b.message||b.msg||('HTTP '+r.status));
+  return b;
+}
+async function refreshIfNeeded(force){
+  if(!session?.refresh_token)return;
+  const exp=(session.expires_at||0)*1000;
+  if(!force&&exp-Date.now()>60000)return;
+  const b=await authCall('/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:session.refresh_token})});
+  session={...session,...b};
+  localStorage.setItem(SK,JSON.stringify(session));
+}
+async function rest(path,opt={}){
+  await refreshIfNeeded(false);
+  const run=async()=>{const h={apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',...(opt.headers||{})};return fetch(URL+'/rest/v1/'+path,{cache:'no-store',...opt,headers:h})};
+  let r=await run();
+  if(r.status===401&&session?.refresh_token){await refreshIfNeeded(true);r=await run()}
+  const t=await r.text();let b=null;try{b=t?JSON.parse(t):t}catch{b=t}
+  if(!r.ok)throw new Error((b&&b.message)||('HTTP '+r.status));
+  return b;
+}
+async function uploadPhoto(file){
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+  const path=`products/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+  await refreshIfNeeded(false);
+  const r=await fetch(`${URL}/storage/v1/object/product-photos/${path}`,{
+    method:'POST',
+    headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':file.type||'image/jpeg'},
+    body:file
+  });
+  if(!r.ok){const t=await r.text();throw new Error('Kunne ikke uploade foto: '+t)}
+  return `${URL}/storage/v1/object/public/product-photos/${path}`;
+}
+
+function catLabel(c){return {udstyr:'Udstyr',baad:'Både',paahaengsmotor:'Påhængsmotor',andet:'Andet'}[c]||c}
+
+function renderProducts(){
+  const list=$('productList');
+  if(!products.length){list.innerHTML='<div class="muted">Ingen produkter endnu.</div>';return}
+  list.innerHTML=products.map(p=>`
+    <div class="product-row" data-id="${p.id}">
+      ${p.image_url?`<img src="${esc(p.image_url)}">`:'<div class="ph">🛍</div>'}
+      <div>
+        <div class="name">${esc(p.name)} <span class="badge ${p.is_active?'':'off'}">${p.is_active?'Aktiv':'Deaktiveret'}</span></div>
+        <div class="meta">${catLabel(p.category)} · ${money(p.price_incl_vat)} inkl. moms · ${p.stock_quantity} på lager${p.barcode?' · '+esc(p.barcode):''}</div>
+      </div>
+      <button class="gray" data-edit="${p.id}">Rediger</button>
+    </div>`).join('');
+  list.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
+}
+
+async function loadProducts(){
+  products=await rest('products?select=*&order=category,name');
+  renderProducts();
+}
+
+function openEdit(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  editingId=id;
+  $('ePName').value=p.name;
+  $('eCategory').value=p.category;
+  $('ePDescription').value=p.description||'';
+  $('ePPrice').value=p.price_ex_vat;
+  $('ePStock').value=p.stock_quantity;
+  $('ePBarcode').value=p.barcode||'';
+  $('ePSku').value=p.sku||'';
+  $('ePActive').checked=!!p.is_active;
+  $('editMsg').textContent='';
+  $('editOverlay').classList.remove('hidden');
+}
+
+$('loginBtn').onclick=async()=>{
+  const msg=$('loginMsg');msg.className='';msg.textContent='Logger ind...';
+  try{
+    const email=$('loginEmail').value.trim();
+    const password=$('loginPassword').value;
+    const b=await authCall('/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password})});
+    session=b;localStorage.setItem(SK,JSON.stringify(session));
+    user=await authCall('/user');
+    const staffCheck=await rest('rpc/is_mbboats_staff',{method:'POST',body:'{}'});
+    if(staffCheck!==true){
+      msg.className='err';msg.textContent='Denne konto har ikke medarbejderadgang.';
+      session=null;localStorage.removeItem(SK);
+      return;
+    }
+    $('who').textContent=user.email;
+    $('loginCard').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    await loadProducts();
+  }catch(e){msg.className='err';msg.textContent=e.message||'Login fejlede.'}
+};
+
+$('logoutBtn').onclick=()=>{
+  session=null;user=null;localStorage.removeItem(SK);
+  $('app').classList.add('hidden');$('loginCard').classList.remove('hidden');
+};
+
+let pendingPhotoFile=null;
+$('pPhoto').onchange=()=>{
+  const f=$('pPhoto').files[0];
+  pendingPhotoFile=f||null;
+  if(f){const url=URL.createObjectURL?null:null}
+  if(f){
+    const reader=new FileReader();
+    reader.onload=()=>{$('pPhotoPreview').src=reader.result;$('pPhotoPreview').style.display='block'};
+    reader.readAsDataURL(f);
+  }else{$('pPhotoPreview').style.display='none'}
+};
+
+$('saveProductBtn').onclick=async()=>{
+  const btn=$('saveProductBtn'),msg=$('saveMsg');
+  const name=$('pName').value.trim();
+  const price=Number($('pPrice').value);
+  const stock=Number($('pStock').value);
+  if(!name){msg.className='err';msg.textContent='Navn mangler.';return}
+  if(!Number.isFinite(price)||price<0){msg.className='err';msg.textContent='Ugyldig pris.';return}
+  if(!Number.isFinite(stock)||stock<0){msg.className='err';msg.textContent='Ugyldigt antal på lager.';return}
+  btn.disabled=true;msg.className='';msg.textContent='Gemmer...';
+  try{
+    let image_url=null;
+    if(pendingPhotoFile)image_url=await uploadPhoto(pendingPhotoFile);
+    await rest('products',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({
+      name,category:$('pCategory').value,description:$('pDescription').value.trim()||null,
+      price_ex_vat:price,stock_quantity:stock,
+      barcode:$('pBarcode').value.trim()||null,sku:$('pSku').value.trim()||null,
+      image_url,is_active:true
+    })});
+    msg.className='ok';msg.textContent='Produkt gemt.';
+    $('pName').value='';$('pDescription').value='';$('pPrice').value='';$('pStock').value='';$('pBarcode').value='';$('pSku').value='';
+    $('pPhoto').value='';$('pPhotoPreview').style.display='none';pendingPhotoFile=null;
+    await loadProducts();
+  }catch(e){msg.className='err';msg.textContent=e.message||'Kunne ikke gemme produktet.'}
+  finally{btn.disabled=false}
+};
+
+$('refreshBtn').onclick=loadProducts;
+$('editClose').onclick=()=>$('editOverlay').classList.add('hidden');
+
+$('eSaveBtn').onclick=async()=>{
+  const msg=$('editMsg');
+  const price=Number($('ePPrice').value);
+  const stock=Number($('ePStock').value);
+  if(!Number.isFinite(price)||price<0||!Number.isFinite(stock)||stock<0){msg.className='err';msg.textContent='Ugyldig pris eller antal.';return}
+  msg.className='';msg.textContent='Gemmer...';
+  try{
+    await rest('products?id=eq.'+encodeURIComponent(editingId),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({
+      name:$('ePName').value.trim(),category:$('eCategory').value,description:$('ePDescription').value.trim()||null,
+      price_ex_vat:price,stock_quantity:stock,barcode:$('ePBarcode').value.trim()||null,sku:$('ePSku').value.trim()||null,
+      is_active:$('ePActive').checked
+    })});
+    msg.className='ok';msg.textContent='Gemt.';
+    await loadProducts();
+    setTimeout(()=>$('editOverlay').classList.add('hidden'),500);
+  }catch(e){msg.className='err';msg.textContent=e.message||'Kunne ikke gemme.'}
+};
+
+$('eDeleteBtn').onclick=async()=>{
+  if(!confirm('Deaktiver dette produkt? Det forsvinder fra kundernes butik, men historik bevares.'))return;
+  const msg=$('editMsg');msg.className='';msg.textContent='Deaktiverer...';
+  try{
+    await rest('products?id=eq.'+encodeURIComponent(editingId),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({is_active:false})});
+    msg.className='ok';msg.textContent='Produkt deaktiveret.';
+    await loadProducts();
+    setTimeout(()=>$('editOverlay').classList.add('hidden'),500);
+  }catch(e){msg.className='err';msg.textContent=e.message||'Kunne ikke deaktivere.'}
+};
+
+(async function init(){
+  try{
+    session=JSON.parse(localStorage.getItem(SK)||'null');
+    if(session?.access_token){
+      await refreshIfNeeded(false);
+      user=await authCall('/user');
+      const staffCheck=await rest('rpc/is_mbboats_staff',{method:'POST',body:'{}'});
+      if(staffCheck===true){
+        $('who').textContent=user.email;
+        $('loginCard').classList.add('hidden');
+        $('app').classList.remove('hidden');
+        await loadProducts();
+      }else{
+        session=null;localStorage.removeItem(SK);
+      }
+    }
+  }catch(e){session=null;localStorage.removeItem(SK)}
+})();
+</script>
+</body></html>
